@@ -1,0 +1,10 @@
+; Sequential 4 KiB writes submitted 32 at a time: material for plug merging. DESTROYS DATA.
+[global]
+include common.fio
+
+[batch]
+rw=write
+bs=4k
+iodepth=32
+iodepth_batch_submit=32
+iodepth_batch_complete_min=32

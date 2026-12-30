@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant P as cat
+    participant W as fs/proc_namespace.c
+    participant S as fs/seq_file.c
+    participant N as fs/namespace.c
+    P->>W: open(): mounts_open_common()
+    Note over W: pin namespace and root of the task
+    P->>S: read(): seq_read_iter()
+    S->>N: m_start(): lock namespace_sem, find ID >= position
+    loop until the page is full
+        S->>W: m_show(), show_vfsmnt(): a line, or SEQ_SKIP
+        S->>N: m_next(): next mount by unique ID
+    end
+    S->>N: m_stop(): unlock namespace_sem
+    S-->>P: whole lines, about one page
+    P->>S: next read(): restart from the saved ID

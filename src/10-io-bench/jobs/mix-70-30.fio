@@ -1,0 +1,10 @@
+; 70% reads and 30% writes, 4 KiB random. DESTROYS DATA.
+[global]
+include common.fio
+
+[mix]
+rw=randrw
+rwmixread=70
+bs=4k
+iodepth=${IODEPTH}
+numjobs=${NUMJOBS}

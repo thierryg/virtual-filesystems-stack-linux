@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant A as Application
+    participant R as Shared rings
+    participant T as Kernel thread<br/>iou-sqp-PID
+    participant D as Driver
+    A->>R: write SQEs, advance the SQ tail
+    Note over A,R: no system call
+    T->>R: read the new SQEs
+    T->>D: submit, and poll for completions with IOPOLL
+    D-->>R: CQE
+    A->>R: read CQEs, advance the CQ head
+    T->>T: idle for sq_thread_idle (default 1 s)
+    T->>R: set IORING_SQ_NEED_WAKEUP, sleep
+    A->>T: io_uring_enter(IORING_ENTER_SQ_WAKEUP)

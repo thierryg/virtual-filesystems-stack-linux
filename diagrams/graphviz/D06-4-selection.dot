@@ -1,0 +1,14 @@
+// Which filesystem for an embedded product? Start from the medium, then from who writes.
+digraph selection {
+	rankdir=LR; nodesep=0.38; ranksep=0.25; bgcolor="transparent";
+	node [fontname="DejaVu Sans", fontsize=19, color="#4a6fa5", fontcolor="#1d2433", shape=box, style="filled,rounded", fillcolor="#fff4e0", margin="0.14,0.08"];
+	edge [fontname="DejaVu Sans", fontsize=16, color="#4a6fa5", fontcolor="#1d2433", arrowsize=0.7];
+	q1 [label="Which medium?"]; q2 [label="Who writes\nafter production?"]; q3 [label="Raw flash:\nwho writes?"]; q4 [label="What does\nthe data need?"];
+	node [fillcolor="#dff3e4", style="filled"];
+	tmp [label="tmpfs with size="]; ubifs [label="UBIFS on UBI"]; ubiro [label="SquashFS or EROFS on ubiblock"]; ro [label="EROFS or SquashFS + dm-verity"];
+	fat [label="exFAT or FAT"]; btr [label="Btrfs"]; f2 [label="F2FS"]; xfs [label="XFS"]; ext [label="ext4"];
+	q1 -> q2 [label="eMMC, SD, UFS, NVMe"]; q1 -> q3 [label="NAND, NOR"]; q1 -> tmp [label="RAM"];
+	q2 -> q4 [label="the application"]; q2 -> ro [label="only the updater"];
+	q3 -> ubifs [label="the application"]; q3 -> ubiro [label="only the updater"];
+	q4 -> fat [label="  exchange with a PC"]; q4 -> btr [label="  snapshots, checksums"]; q4 -> f2 [label="  small random writes"]; q4 -> xfs [label="  large files, many threads"]; q4 -> ext [label="  nothing special"];
+}

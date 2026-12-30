@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a6fa5"/></marker></defs>
+<rect width="1200" height="480" fill="#ffffff"/>
+<rect x="10" y="190" width="215" height="84" rx="8" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="117.5" y="216.0" text-anchor="middle" font-size="16" font-weight="bold" font-family="DejaVu Sans" fill="#1d2433">Task is stuck</text>
+<text x="117.5" y="237.6" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">state in</text>
+<text x="117.5" y="259.2" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">/proc/PID/status?</text>
+<rect x="325" y="190" width="215" height="84" rx="8" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="432.5" y="226.8" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">Which function in</text>
+<text x="432.5" y="248.4" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">/proc/PID/stack?</text>
+<line x1="226" y1="232" x2="323" y2="232" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="274" y="222" text-anchor="middle" font-size="18" font-family="DejaVu Sans" fill="#1d2433">D</text>
+<rect x="10" y="370" width="300" height="62" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="160.0" y="395.8" text-anchor="middle" font-size="16" font-weight="bold" font-family="DejaVu Sans" fill="#1d2433">Not a storage wait</text>
+<text x="160.0" y="417.4" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">strace -p PID</text>
+<line x1="117" y1="275" x2="117" y2="368" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="128" y="328" text-anchor="start" font-size="16" font-family="DejaVu Sans" fill="#1d2433">S, sleeping</text>
+<path d="M 540 232 L 562 232 L 562 50 L 596 50" fill="none" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="598" y="18" width="300" height="64" rx="4" fill="#ffffff" stroke="#4a6fa5" stroke-dasharray="5 4"/>
+<text x="748" y="45" text-anchor="middle" font-size="15" font-family="DejaVu Sans" fill="#1d2433">folio_wait_bit_common, io_schedule,</text>
+<text x="748" y="67" text-anchor="middle" font-size="15" font-family="DejaVu Sans" fill="#1d2433">jbd2_log_wait_commit</text>
+<path d="M 540 232 L 562 232 L 562 228 L 596 228" fill="none" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="598" y="196" width="300" height="64" rx="4" fill="#ffffff" stroke="#4a6fa5" stroke-dasharray="5 4"/>
+<text x="748" y="234" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">rpc_wait_bit_killable</text>
+<path d="M 540 232 L 562 232 L 562 328 L 596 328" fill="none" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="598" y="296" width="300" height="64" rx="4" fill="#ffffff" stroke="#4a6fa5" stroke-dasharray="5 4"/>
+<text x="748" y="334" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">request_wait_answer</text>
+<path d="M 540 232 L 562 232 L 562 428 L 596 428" fill="none" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="598" y="396" width="300" height="64" rx="4" fill="#ffffff" stroke="#4a6fa5" stroke-dasharray="5 4"/>
+<text x="748" y="434" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">rwsem_down_*, __mutex_lock</text>
+<rect x="950" y="190" width="240" height="76" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1070.0" y="222.8" text-anchor="middle" font-size="16" font-weight="bold" font-family="DejaVu Sans" fill="#1d2433">Network or server</text>
+<text x="1070.0" y="244.4" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">nfsstat, mount options</text>
+<line x1="899" y1="228" x2="948" y2="228" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="950" y="290" width="240" height="76" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1070.0" y="322.8" text-anchor="middle" font-size="16" font-weight="bold" font-family="DejaVu Sans" fill="#1d2433">FUSE server</text>
+<text x="1070.0" y="344.4" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">its own state and stack</text>
+<line x1="899" y1="328" x2="948" y2="328" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="950" y="390" width="240" height="76" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1070.0" y="422.8" text-anchor="middle" font-size="16" font-weight="bold" font-family="DejaVu Sans" fill="#1d2433">Holder of the lock</text>
+<text x="1070.0" y="444.4" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">sysrq-w; sysrq-d (lockdep)</text>
+<line x1="899" y1="428" x2="948" y2="428" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M 748 84 L 748 104" fill="none" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="598" y="106" width="300" height="58" rx="8" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="748.0" y="129.8" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">Requests in</text>
+<text x="748.0" y="151.4" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">/sys/block/DEV/inflight?</text>
+<rect x="950" y="12" width="240" height="72" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1070.0" y="42.8" text-anchor="middle" font-size="16" font-weight="bold" font-family="DejaVu Sans" fill="#1d2433">Driver or device</text>
+<text x="1070.0" y="64.4" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">kernel log: timeout, reset</text>
+<rect x="950" y="98" width="240" height="76" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1070.0" y="120.0" text-anchor="middle" font-size="16" font-weight="bold" font-family="DejaVu Sans" fill="#1d2433">Above the driver</text>
+<text x="1070.0" y="141.6" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">suspended dm, io.max,</text>
+<text x="1070.0" y="163.2" text-anchor="middle" font-size="16" font-family="DejaVu Sans" fill="#1d2433">frozen queue</text>
+<path d="M 898 124 L 924 124 L 924 48 L 948 48" fill="none" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="928" y="38" text-anchor="middle" font-size="15" font-family="DejaVu Sans" fill="#1d2433">yes</text>
+<line x1="899" y1="146" x2="948" y2="146" stroke="#4a6fa5" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="917" y="164" text-anchor="middle" font-size="15" font-family="DejaVu Sans" fill="#1d2433">no</text>
+</svg>

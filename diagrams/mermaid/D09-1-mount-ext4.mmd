@@ -1,0 +1,21 @@
+%%{init: {"sequence": {"messageMargin": 16, "mirrorActors": false, "diagramMarginY": 4, "boxMargin": 4}}}%%
+sequenceDiagram
+    participant U as mount(8)
+    participant V as VFS
+    participant S as fs/super.c
+    participant B as block layer
+    participant E as ext4
+    participant J as jbd2
+    U->>V: fsconfig(CMD_CREATE), or mount(2)
+    V->>S: vfs_get_tree(), then ext4_get_tree()
+    S->>B: lookup_bdev(): path to dev_t
+    S->>S: sget_dev(): new or existing superblock
+    S->>B: setup_bdev_super(): exclusive open
+    S->>E: ext4_fill_super()
+    E->>B: read and check the superblock
+    E->>J: ext4_load_journal(), jbd2_journal_load()
+    J->>B: replay committed transactions
+    E->>E: root inode, mballoc, orphan cleanup
+    E-->>S: sb->s_root is set, then SB_ACTIVE
+    S-->>V: fc->root
+    V-->>U: fsmount() and move_mount() attach it

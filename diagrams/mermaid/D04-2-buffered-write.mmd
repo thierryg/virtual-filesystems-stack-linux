@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant A as Application
+    participant F as Filesystem
+    participant P as Page cache
+    participant W as Flusher worker
+    participant B as Block layer<br/>and device
+    A->>F: write(): f_op->write_iter(), exclusive i_rwsem
+    F->>P: balance_dirty_pages_ratelimited()
+    F->>P: write_begin(): find or create a locked folio
+    A->>P: copy from user memory
+    F->>P: write_end(): folio dirty, inode dirty, unlock
+    F-->>A: write() returns, nothing on the device yet
+    Note over P,B: later: expiry, background threshold, or sync
+    W->>F: a_ops->writepages()
+    F->>P: folio_clear_dirty_for_io(), start writeback
+    F->>B: allocate blocks, submit_bio()
+    B-->>P: folio_end_writeback()

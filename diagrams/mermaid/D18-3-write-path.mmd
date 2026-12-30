@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant A as application
+    participant V as VFS and<br/>mm/filemap.c
+    participant T as tinyfs
+    participant B as fs/buffer.c<br/>fs/mpage.c
+    participant K as block layer
+    participant R as ramblk
+    A->>V: write(fd, buf, 8192)
+    V->>T: write_iter(): lock i_rwsem
+    loop for each page
+        V->>T: write_begin()
+        T->>B: block_write_begin()
+        B->>T: get_block(create = 1): allocate
+        V->>V: copy, write_end()
+    end
+    V-->>A: 8192, not on the disk yet
+    Note over V,K: later, in a flusher thread or in fsync()
+    V->>T: writepages()
+    T->>B: mpage_writepages()
+    B->>T: get_block(create = 1): already mapped
+    B->>K: submit_bio(): one bio, two folios
+    K->>R: queue_rq()
+    R-->>B: completion: end writeback

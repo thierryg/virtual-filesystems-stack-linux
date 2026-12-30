@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<rect width="1200" height="500" fill="#ffffff"/>
+<text x="30" y="32" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">One queue per process, each with a weight and a budget</text>
+<rect x="30" y="55" width="250" height="56" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="155.0" y="78.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">process A</text>
+<text x="155.0" y="98.0" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">ioprio 4, weight 40</text>
+<rect x="300" y="65" width="26" height="36" rx="3" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="330" y="65" width="26" height="36" rx="3" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="360" y="65" width="26" height="36" rx="3" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="390" y="65" width="26" height="36" rx="3" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="420" y="65" width="26" height="36" rx="3" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="450" y="65" width="26" height="36" rx="3" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="480" y="65" width="26" height="36" rx="3" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="510" y="65" width="26" height="36" rx="3" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="30" y="127" width="250" height="56" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="155.0" y="150.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">process B</text>
+<text x="155.0" y="170.0" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">ioprio 4, weight 40</text>
+<rect x="300" y="137" width="26" height="36" rx="3" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="330" y="137" width="26" height="36" rx="3" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="360" y="137" width="26" height="36" rx="3" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="390" y="137" width="26" height="36" rx="3" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="420" y="137" width="26" height="36" rx="3" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="450" y="137" width="26" height="36" rx="3" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="480" y="137" width="26" height="36" rx="3" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="510" y="137" width="26" height="36" rx="3" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="30" y="199" width="250" height="56" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="155.0" y="222.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">process C</text>
+<text x="155.0" y="242.0" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">ioprio 0, weight 80</text>
+<rect x="300" y="209" width="26" height="36" rx="3" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="330" y="209" width="26" height="36" rx="3" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="360" y="209" width="26" height="36" rx="3" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="390" y="209" width="26" height="36" rx="3" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="420" y="209" width="26" height="36" rx="3" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="450" y="209" width="26" height="36" rx="3" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="480" y="209" width="26" height="36" rx="3" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="510" y="209" width="26" height="36" rx="3" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="420" y="290" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">budget: 8 units of service each (BFQ counts sectors)</text>
+<rect x="610" y="55" width="560" height="200" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="890.0" y="108.6" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Virtual finish time = start + budget / weight</text>
+<text x="890.0" y="129.4" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433"></text>
+<text x="890.0" y="150.2" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Among the queues whose start time has been reached,</text>
+<text x="890.0" y="171.0" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">serve the one with the smallest finish time.</text>
+<text x="890.0" y="191.8" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">It keeps the device until its budget is used, its queue</text>
+<text x="890.0" y="212.6" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">is empty, or its time is over (timeout_sync).</text>
+<text x="30" y="340" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">Service order when the three queues always have requests</text>
+<rect x="30" y="358" width="138" height="58" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="99.0" y="382.2" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">C</text>
+<text x="99.0" y="403.0" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">finish 0.1</text>
+<rect x="172" y="358" width="138" height="58" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="241.0" y="382.2" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">A</text>
+<text x="241.0" y="403.0" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">finish 0.2</text>
+<rect x="314" y="358" width="138" height="58" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="383.0" y="382.2" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">C</text>
+<text x="383.0" y="403.0" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">finish 0.2</text>
+<rect x="456" y="358" width="138" height="58" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="525.0" y="382.2" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">B</text>
+<text x="525.0" y="403.0" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">finish 0.2</text>
+<rect x="598" y="358" width="138" height="58" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="667.0" y="382.2" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">C</text>
+<text x="667.0" y="403.0" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">finish 0.3</text>
+<rect x="740" y="358" width="138" height="58" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="809.0" y="382.2" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">A</text>
+<text x="809.0" y="403.0" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">finish 0.4</text>
+<rect x="882" y="358" width="138" height="58" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="951.0" y="382.2" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">C</text>
+<text x="951.0" y="403.0" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">finish 0.4</text>
+<rect x="1024" y="358" width="138" height="58" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1093.0" y="382.2" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">B</text>
+<text x="1093.0" y="403.0" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">finish 0.4</text>
+<polyline points="30,432 1170,432" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<polygon points="1170,432 1160.3,437.2 1160.3,426.8" fill="#4a6fa5"/>
+<text x="1170" y="455" font-family="DejaVu Sans" font-size="15" text-anchor="end" fill="#1d2433">time</text>
+<text x="30" y="470" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433">C has twice the weight: it gets half of the service, and it is never far from its turn.</text>
+</svg>

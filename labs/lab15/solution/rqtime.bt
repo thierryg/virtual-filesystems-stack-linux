@@ -1,0 +1,15 @@
+// rqtime.bt - time in the scheduler and time in the device, a histogram for each device.
+// SPDX-License-Identifier: GPL-2.0-only
+tracepoint:block:block_rq_insert { @i[args.dev, args.sector] = nsecs; }
+tracepoint:block:block_rq_issue {
+	$t = @i[args.dev, args.sector];
+	if ($t) { @queue_us[args.dev] = hist((nsecs - $t) / 1000); }
+	delete(@i[args.dev, args.sector]);
+	@d[args.dev, args.sector] = nsecs;
+}
+tracepoint:block:block_rq_complete {
+	$t = @d[args.dev, args.sector];
+	if ($t) { @device_us[args.dev] = hist((nsecs - $t) / 1000); }
+	delete(@d[args.dev, args.sector]);
+}
+END { clear(@i); clear(@d); }

@@ -1,0 +1,20 @@
+%%{init: {"sequence": {"messageMargin": 16, "mirrorActors": false, "diagramMarginY": 4, "boxMargin": 4}}}%%
+sequenceDiagram
+    participant B as Bootloader
+    participant K as Kernel
+    participant I as initramfs /init
+    participant D as Storage driver
+    participant R as Final root
+    B->>K: kernel, initramfs, command line
+    K->>K: unpack initramfs into rootfs
+    K->>D: probe devices (asynchronous)
+    alt /init can be executed
+        K->>I: run /init as PID 1
+        I->>D: wait for the device, open dm-verity or LUKS
+        I->>R: mount read-only on /sysroot
+        I->>R: switch_root: MS_MOVE to /, chroot, exec init
+    else no initramfs: prepare_namespace()
+        K->>D: rootwait: poll until root= exists
+        K->>R: mount_root(), trying each rootfstype
+        K->>R: pivot_root(".", "."), exec /sbin/init
+    end

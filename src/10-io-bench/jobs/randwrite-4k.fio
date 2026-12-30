@@ -1,0 +1,9 @@
+; 4 KiB random writes. Precondition an SSD first (precondition.fio). DESTROYS DATA.
+[global]
+include common.fio
+
+[randwrite]
+rw=randwrite
+bs=4k
+iodepth=${IODEPTH}
+numjobs=${NUMJOBS}

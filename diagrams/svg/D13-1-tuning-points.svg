@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490">
+<rect width="1200" height="490" fill="#ffffff"/>
+<text x="330" y="24" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">What you can set</text>
+<text x="960" y="24" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">A gain here removes...</text>
+<rect x="20" y="36" width="290" height="45" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="165.0" y="64.1" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Application</text>
+<rect x="320" y="36" width="610" height="45" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="334" y="64" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">I/O size and alignment, batches, fadvise, fallocate, sync policy</text>
+<rect x="20" y="91" width="290" height="45" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="165.0" y="119.1" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">System calls</text>
+<rect x="320" y="91" width="610" height="45" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="334" y="119" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">io_uring: registered resources, SQPOLL, IOPOLL; RWF_ flags; splice</text>
+<rect x="20" y="146" width="290" height="45" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="165.0" y="174.1" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">VFS</text>
+<rect x="320" y="146" width="610" height="45" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="334" y="174" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">vfs_cache_pressure, relatime, noatime, lazytime</text>
+<rect x="20" y="201" width="290" height="45" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="165.0" y="229.1" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Page cache</text>
+<rect x="320" y="201" width="610" height="45" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="334" y="229" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">read_ahead_kb, vm.dirty_*, bdi limits, large folios, DONTCACHE</text>
+<rect x="20" y="256" width="290" height="45" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="165.0" y="284.1" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Filesystem</text>
+<rect x="320" y="256" width="610" height="45" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="334" y="284" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">allocation, stripe, journal mode and commit time, discard, compression</text>
+<rect x="20" y="311" width="290" height="45" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="165.0" y="339.1" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Cgroup and QoS</text>
+<rect x="320" y="311" width="610" height="45" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="334" y="339" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">io.max, io.latency, io.cost, io.prio.class, wbt_lat_usec</text>
+<rect x="20" y="366" width="290" height="45" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="165.0" y="394.1" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Block layer, scheduler</text>
+<rect x="320" y="366" width="610" height="45" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="334" y="394" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">scheduler, nr_requests, async_depth, max_sectors_kb, rq_affinity</text>
+<rect x="20" y="421" width="290" height="45" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="165.0" y="449.1" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Driver and device</text>
+<rect x="320" y="421" width="610" height="45" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="334" y="449" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">queues, interrupts, poll queues, write cache, sector format, hints</text>
+<rect x="950" y="36" width="230" height="100" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1065.0" y="81.2" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">work: fewer calls,</text>
+<text x="1065.0" y="102.0" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">fewer copies</text>
+<rect x="950" y="146" width="230" height="155" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1065.0" y="208.3" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">I/O: a request that</text>
+<text x="1065.0" y="229.1" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">never reaches</text>
+<text x="1065.0" y="249.9" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">the device</text>
+<rect x="950" y="311" width="230" height="155" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1065.0" y="383.7" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">waiting: order, limits,</text>
+<text x="1065.0" y="404.5" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">queue length</text>
+</svg>

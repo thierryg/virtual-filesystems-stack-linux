@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" font-family="DejaVu Sans" fill="#1d2433">
+<rect x="10" y="20" width="245" height="125" rx="8" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="24" y="46" font-size="16" font-weight="bold" xml:space="preserve">mnt_namespace A</text>
+<text x="24" y="71" font-size="15" xml:space="preserve">root: bottom mount</text>
+<text x="24" y="94" font-size="15" xml:space="preserve">mounts: tree by unique ID</text>
+<text x="24" y="117" font-size="15" xml:space="preserve">event: change counter</text>
+<rect x="10" y="275" width="245" height="125" rx="8" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="24" y="301" font-size="16" font-weight="bold" xml:space="preserve">mnt_namespace B</text>
+<text x="24" y="326" font-size="15" xml:space="preserve">root</text>
+<text x="24" y="349" font-size="15" xml:space="preserve">mounts</text>
+<text x="24" y="372" font-size="15" xml:space="preserve">event</text>
+<rect x="325" y="20" width="350" height="190" rx="8" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="339" y="46" font-size="16" font-weight="bold" xml:space="preserve">mount on /data (namespace A)</text>
+<text x="339" y="71" font-size="15" xml:space="preserve">mnt_id, mnt_id_unique</text>
+<text x="339" y="94" font-size="15" xml:space="preserve">mnt_parent, mnt_mountpoint: where</text>
+<text x="339" y="117" font-size="15" xml:space="preserve">mnt_group_id, mnt_master: propagation</text>
+<text x="339" y="140" font-size="15" xml:space="preserve">mnt.mnt_flags: nosuid, nodev</text>
+<text x="339" y="163" font-size="15" xml:space="preserve">mnt.mnt_sb</text>
+<text x="339" y="186" font-size="15" xml:space="preserve">mnt.mnt_root</text>
+<rect x="325" y="275" width="350" height="190" rx="8" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="339" y="301" font-size="16" font-weight="bold" xml:space="preserve">mount on /view (namespace B)</text>
+<text x="339" y="326" font-size="15" xml:space="preserve">mnt_id, mnt_id_unique</text>
+<text x="339" y="349" font-size="15" xml:space="preserve">mnt_parent, mnt_mountpoint: where</text>
+<text x="339" y="372" font-size="15" xml:space="preserve">mnt_group_id, mnt_master: propagation</text>
+<text x="339" y="395" font-size="15" xml:space="preserve">mnt.mnt_flags: read-only</text>
+<text x="339" y="418" font-size="15" xml:space="preserve">mnt.mnt_sb</text>
+<text x="339" y="441" font-size="15" xml:space="preserve">mnt.mnt_root</text>
+<rect x="800" y="20" width="390" height="190" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="814" y="46" font-size="16" font-weight="bold" xml:space="preserve">super_block</text>
+<text x="814" y="71" font-size="15" xml:space="preserve">s_type: ext4      s_bdev: /dev/vda</text>
+<text x="814" y="94" font-size="15" xml:space="preserve">s_flags: rw, shared by every mount</text>
+<text x="814" y="117" font-size="15" xml:space="preserve">s_active: one reference per mount</text>
+<text x="814" y="140" font-size="15" xml:space="preserve">s_mounts: list of its mounts</text>
+<text x="814" y="163" font-size="15" xml:space="preserve">s_root</text>
+<rect x="800" y="275" width="390" height="190" rx="8" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="814" y="301" font-size="16" font-weight="bold" xml:space="preserve">dentries of this filesystem</text>
+<text x="850" y="345" font-size="15" xml:space="preserve">/</text>
+<text x="890" y="385" font-size="15" xml:space="preserve">home</text>
+<text x="890" y="425" font-size="15" xml:space="preserve">logs</text>
+<path d="M854,352 L854,420 L884,420" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M854,380 L884,380" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M255,82 L325,82" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M325.0,82.0 L314.0,87.5 L314.0,76.5 z" fill="#4a6fa5"/>
+<path d="M255,337 L325,337" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M325.0,337.0 L314.0,342.5 L314.0,331.5 z" fill="#4a6fa5"/>
+<path d="M440,158 L720,158 L720,90 L800,90" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M800.0,90.0 L789.0,95.5 L789.0,84.5 z" fill="#4a6fa5"/>
+<path d="M440,413 L720,413 L720,112 L800,112" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M800.0,112.0 L789.0,117.5 L789.0,106.5 z" fill="#4a6fa5"/>
+<path d="M450,182 L760,182 L760,340 L842,340" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M842.0,340.0 L831.0,345.5 L831.0,334.5 z" fill="#4a6fa5"/>
+<path d="M450,437 L882,437" fill="none" stroke="#4a6fa5" stroke-width="1.8" stroke-dasharray="7 5"/>
+<path d="M882.0,437.0 L871.0,442.5 L871.0,431.5 z" fill="#4a6fa5"/>
+<path d="M870,158 L1160,158 L1160,340 L866,340" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M866.0,340.0 L877.0,334.5 L877.0,345.5 z" fill="#4a6fa5"/>
+<text x="10" y="498" font-size="15" xml:space="preserve">One superblock, two mounts. The mount in B is a bind mount of /logs, so its root is not s_root (dashed). Its read-only flag does not affect A.</text>
+</svg>

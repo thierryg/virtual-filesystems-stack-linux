@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant F as jbd2 commit
+    participant S as blk-flush.c
+    participant D as Driver
+    participant M as Device
+    F->>S: bio: REQ_OP_WRITE, REQ_PREFLUSH, REQ_FUA
+    S->>D: 1. REQ_OP_FLUSH, without data
+    D->>M: volatile cache to medium
+    D-->>S: flush_end_io()
+    alt BLK_FEAT_FUA is set
+        S->>D: 2. REQ_OP_WRITE with REQ_FUA
+        D->>M: this data to the medium
+    else the device has no FUA
+        S->>D: 2. REQ_OP_WRITE
+        S->>D: 3. REQ_OP_FLUSH, after the write completes
+    end
+    S-->>F: bio_endio(), once

@@ -1,0 +1,17 @@
+%%{init: {"sequence": {"messageMargin": 16, "mirrorActors": false, "diagramMarginY": 4, "boxMargin": 4}}}%%
+sequenceDiagram
+    participant A as Client 1 (writer)
+    participant S as Server
+    participant B as Client 2 (reader)
+    B->>S: open, GETATTR: change = 10
+    S-->>B: READ "v1", kept in the page cache
+    A->>A: write "v2": dirty folios, client 1 only
+    B->>B: read: still "v1", from the cache
+    A->>S: close(): WRITE, then COMMIT
+    S-->>A: change = 11
+    B->>B: read on the open file: "v1" until attributes expire
+    B->>S: close, then open again: GETATTR
+    S-->>B: change = 11
+    B->>B: change differs: invalidate cached folios
+    B->>S: READ
+    S-->>B: "v2"

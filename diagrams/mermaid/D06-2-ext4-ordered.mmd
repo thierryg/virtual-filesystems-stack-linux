@@ -1,0 +1,19 @@
+%% ext4 data=ordered with delayed allocation: from write() to a durable transaction.
+sequenceDiagram
+    participant A as Application
+    participant X as ext4
+    participant J as jbd2 thread
+    participant D as Disk
+    A->>X: write(): reserve space
+    A->>X: fsync()
+    X->>D: allocate extents, write data
+    D-->>X: data I/O complete
+    X->>J: commit, then wait
+    J->>D: ordered data still dirty
+    J->>D: metadata to the journal
+    D-->>J: journal I/O complete
+    J->>D: commit block with cache flush and FUA
+    D-->>J: commit block durable
+    J-->>X: transaction committed
+    X-->>A: fsync() returns 0
+    Note over J,D: Later: checkpoint to home location

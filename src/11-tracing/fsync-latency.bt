@@ -1,0 +1,19 @@
+#!/usr/bin/env bpftrace
+/*
+ * fsync-latency.bt - latency of fsync() and fdatasync(), with the flushes sent to the device.
+ *
+ *   fsync-latency.bt              stop with Ctrl-C, or run with -c 'command'
+ *
+ * Teaches: durability has a price, and that price is the device cache flush.
+ * In rwbs, a leading F is a flush before the data (PREFLUSH), an F after W is FUA.
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+kprobe:do_fsync { @s[tid] = nsecs; }
+kretprobe:do_fsync /@s[tid]/
+{
+	@fsync_us[comm] = hist((nsecs - @s[tid]) / 1000);
+	delete(@s, tid);
+}
+tracepoint:block:block_rq_issue { @requests[args.rwbs] = count(); }
+END { clear(@s); }

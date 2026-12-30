@@ -1,0 +1,12 @@
+; One 4 KiB random reader with io_uring; the runner selects its options.
+[global]
+include common.fio
+
+[engine]
+rw=randread
+bs=4k
+iodepth=${IODEPTH}
+fixedbufs=${FIXEDBUFS}
+registerfiles=${FIXEDFILES}
+sqthread_poll=${SQPOLL}
+hipri=${IOPOLL}

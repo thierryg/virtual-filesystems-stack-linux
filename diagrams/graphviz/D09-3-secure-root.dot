@@ -1,0 +1,23 @@
+digraph secure_root {
+  rankdir=LR; nodesep=0.35; ranksep=0.55; bgcolor="transparent";
+  node [shape=box style="filled,rounded" fontname="DejaVu Sans" fontsize=15 color="#4a6fa5" fontcolor="#1d2433" fillcolor="#eef3fb" margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans" fontsize=13 color="#4a6fa5" fontcolor="#1d2433"];
+  key  [label="Signed boot image\n(carries the root hash)" fillcolor="#fff4e0"];
+  sys  [label="Partition: system\nEROFS image, read-only"];
+  hash [label="Partition: hash\nMerkle tree"];
+  data [label="Partition: data\next4 or UBIFS, writable" fillcolor="#dff3e4"];
+  ver  [label="dm-verity\nchecks each 4 KiB block\nwhen it is read" fillcolor="#fff4e0"];
+  ero  [label="EROFS mount\nlowerdir"];
+  up   [label="upperdir + workdir\nsame mount" fillcolor="#dff3e4"];
+  ovl  [label="overlayfs\nmerged view" fillcolor="#f6f2fb"];
+  root [label="/  seen by\nprocesses" fillcolor="#f6f2fb"];
+  key -> ver [label="trusted root hash" style=dashed];
+  sys -> ver [label="data blocks"];
+  hash -> ver [label="hash blocks"];
+  ver -> ero [label="/dev/mapper/vroot"];
+  data -> up [label="mount"];
+  ero -> ovl [label="verified"];
+  up -> ovl [label="NOT verified" color="#b03a2e" fontcolor="#b03a2e" style=bold];
+  ovl -> root;
+  { rank=same; key; sys; hash; data; }
+}

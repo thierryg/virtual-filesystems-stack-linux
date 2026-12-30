@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant A as Application on CPU 2
+  participant F as fs/fuse
+  participant Q as Ring queue 2
+  participant T as Server thread, CPU 2
+  T->>Q: io_uring SQE: CMD_REGISTER (headers, payload)
+  Note over Q: ready once every CPU queue has an entry
+  A->>F: read()
+  F->>Q: request goes to the queue of the current CPU
+  Q-->>T: CQE: request is in the buffers, handler runs
+  T->>Q: SQE: CMD_COMMIT_AND_FETCH (commit_id)
+  Q->>F: copy the reply, fuse_request_end()
+  F-->>A: data
+  Q-->>T: CQE: next request, without another system call
+  Note over F,T: FORGET, INTERRUPT, and notifications still use /dev/fuse

@@ -1,0 +1,20 @@
+// D02-2: object, operation table, and who fills it (ext4 as the example).
+digraph ops {
+  rankdir=LR; nodesep=0.16; ranksep=1.0; bgcolor=white;
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=15, color="#4a6fa5", fontcolor="#1d2433", height=0.62];
+  edge [fontname="DejaVu Sans Mono", fontsize=13, color="#4a6fa5", fontcolor="#1d2433", arrowsize=0.8];
+  node [width=2.2, fillcolor="#eef3fb"];
+  sb [label="super_block"]; inode [label="inode"]; dentry [label="dentry"]; file [label="file"]; as [label="address_space"]; vma [label="vm_area_struct"];
+  node [width=4.3, fillcolor="#fff4e0"];
+  sop [label="super_operations\nalloc_inode  evict_inode  sync_fs  statfs"];
+  iop [label="inode_operations\nlookup  create  unlink  rename  setattr"];
+  dop [label="dentry_operations (often NULL)\nd_revalidate  d_hash  d_compare  d_delete"];
+  fop [label="file_operations\nread_iter  write_iter  fsync  mmap_prepare"];
+  aop [label="address_space_operations\nread_folio  readahead  writepages"];
+  vop [label="vm_operations_struct\nfault  map_pages  page_mkwrite"];
+  node [width=3.4, fillcolor="#dff3e4"];
+  e1 [label="ext4_sops"]; e2 [label="ext4_dir_inode_operations\next4_file_inode_operations"]; e3 [label="none: generic name rules"]; e4 [label="ext4_file_operations"]; e5 [label="ext4_da_aops and variants"]; e6 [label="ext4_file_vm_ops"];
+  sb -> sop [label="s_op"]; inode -> iop [label="i_op"]; dentry -> dop [label="d_op"]; file -> fop [label="f_op"]; as -> aop [label="a_ops"]; vma -> vop [label="vm_ops"];
+  edge [style=dashed, dir=back];
+  sop -> e1; iop -> e2; dop -> e3; fop -> e4; aop -> e5; vop -> e6;
+}

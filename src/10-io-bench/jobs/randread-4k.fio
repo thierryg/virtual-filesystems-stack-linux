@@ -1,0 +1,9 @@
+; 4 KiB random reads: small-I/O rate and latency.
+[global]
+include common.fio
+
+[randread]
+rw=randread
+bs=4k
+iodepth=${IODEPTH}
+numjobs=${NUMJOBS}

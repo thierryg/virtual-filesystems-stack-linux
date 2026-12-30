@@ -1,0 +1,16 @@
+// Btrfs: a forest of trees; one leaf change rewrites the path up to a new root.
+digraph btrfs {
+	rankdir=LR; nodesep=0.2; ranksep=0.55; bgcolor="transparent";
+	node [fontname="DejaVu Sans", fontsize=15, color="#4a6fa5", fontcolor="#1d2433", shape=box, style=filled, fillcolor="#eef3fb", margin="0.14,0.08"];
+	edge [fontname="DejaVu Sans", fontsize=14, color="#4a6fa5", fontcolor="#1d2433", arrowsize=0.7];
+	sb [label="Superblock\n(64 KiB, 64 MiB, 256 GiB)", fillcolor="#fff4e0"];
+	root [label="Root tree"]; chunk [label="Chunk tree\n(logical to physical)"];
+	ext [label="Extent tree\n(reference counts)"]; csum [label="Checksum tree"]; fst [label="Free space tree"]; dev [label="Device tree"];
+	sb -> root; sb -> chunk; root -> {ext csum fst dev};
+	subgraph cluster_a { label="Subvolume and its snapshot after one write"; fontname="DejaVu Sans"; fontsize=15; fontcolor="#1d2433"; color="#4a6fa5"; style=dashed;
+		old [label="Snapshot root\n(generation 100)"]; new [label="Subvolume root, new copy\n(generation 101)", fillcolor="#dff3e4"];
+		l1 [label="Leaf A, shared"]; l2 [label="Leaf B, old"]; l3 [label="Leaf B, new copy", fillcolor="#dff3e4"];
+		d1 [label="Extent, shared", fillcolor="#ffffff"]; d2 [label="Extent, old", fillcolor="#ffffff"]; d3 [label="Extent, new data", fillcolor="#dff3e4"];
+		old -> l1; old -> l2; new -> l1; new -> l3; l1 -> d1; l2 -> d2; l3 -> d3; }
+	root -> old; root -> new;
+}

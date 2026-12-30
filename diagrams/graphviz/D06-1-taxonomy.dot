@@ -1,0 +1,23 @@
+// Filesystem types of Linux 7.4 by what holds their data.
+digraph taxonomy {
+	rankdir=LR; nodesep=0.12; ranksep=0.45; bgcolor="transparent";
+	node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=15, color="#4a6fa5", fontcolor="#1d2433", fillcolor="#eef3fb", margin="0.14,0.07"];
+	edge [color="#4a6fa5", arrowsize=0.7];
+	root [label="File system type\n(register_filesystem)", fillcolor="#ffffff"];
+	dev [label="Storage"]; mem [label="Memory", fillcolor="#fff4e0"]; ker [label="Kernel objects", fillcolor="#f6f2fb"]; oth [label="Another filesystem\nor a server", fillcolor="#dff3e4"];
+	root -> {dev mem ker oth};
+	blk [label="Block device, read-write"]; ro [label="Read-only image"]; raw [label="Raw flash (MTD, UBI)"]; xch [label="Exchange format"];
+	dev -> {blk raw ro xch};
+	node [fillcolor="#ffffff"];
+	blk_l [label="ext4 · XFS · Btrfs · F2FS · NILFS2 · JFS · zonefs"];
+	raw_l [label="UBIFS · JFFS2"];
+	ro_l [label="EROFS · SquashFS · cramfs · romfs"];
+	xch_l [label="FAT · exFAT · NTFS · UDF · ISO 9660 · HFS+"];
+	mem_l [label="tmpfs · ramfs · hugetlbfs · rootfs"];
+	ker_l [label="procfs · sysfs · cgroup2 · debugfs · tracefs · devpts · configfs"];
+	st [label="Stacked", fillcolor="#dff3e4"]; net [label="Network", fillcolor="#dff3e4"]; clu [label="Shared disk", fillcolor="#dff3e4"]; usr [label="User space server", fillcolor="#dff3e4"];
+	oth -> {st net clu usr};
+	st_l [label="overlayfs · eCryptfs"]; net_l [label="NFS · SMB · Ceph · AFS · 9p"]; clu_l [label="GFS2 · OCFS2"]; usr_l [label="FUSE · virtiofs"];
+	blk -> blk_l; raw -> raw_l; ro -> ro_l; xch -> xch_l; mem -> mem_l; ker -> ker_l;
+	st -> st_l; net -> net_l; clu -> clu_l; usr -> usr_l;
+}

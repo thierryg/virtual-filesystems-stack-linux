@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="DejaVu Sans">
+<!-- SquashFS and EROFS: layouts, and what one 4 KiB read costs in each -->
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4a6fa5"/></marker></defs>
+<text x="20" y="30" font-size="18" text-anchor="start" fill="#1d2433" font-weight="bold">SquashFS: everything packed, tables at the end</text>
+<rect x="20" y="45" width="90" height="70" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="65.0" y="75.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Super-</text>
+<text x="65.0" y="96.1" font-size="15" text-anchor="middle" fill="#1d2433">block</text>
+<rect x="110" y="45" width="330" height="70" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="275.0" y="75.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Data blocks</text>
+<text x="275.0" y="96.1" font-size="15" text-anchor="middle" fill="#1d2433">128 KiB in, variable out</text>
+<rect x="440" y="45" width="190" height="70" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="535.0" y="75.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Fragments</text>
+<text x="535.0" y="96.1" font-size="15" text-anchor="middle" fill="#1d2433">tails together</text>
+<rect x="630" y="45" width="150" height="70" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="705.0" y="75.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Inodes</text>
+<text x="705.0" y="96.1" font-size="15" text-anchor="middle" fill="#1d2433">compressed</text>
+<rect x="780" y="45" width="150" height="70" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="855.0" y="75.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Directories</text>
+<text x="855.0" y="96.1" font-size="15" text-anchor="middle" fill="#1d2433">compressed</text>
+<rect x="930" y="45" width="250" height="70" rx="4" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1055.0" y="75.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Fragment, export,</text>
+<text x="1055.0" y="96.1" font-size="15" text-anchor="middle" fill="#1d2433">ID, xattr tables</text>
+<text x="20" y="165" font-size="18" text-anchor="start" fill="#1d2433" font-weight="bold">EROFS: block-aligned, metadata next to data</text>
+<rect x="20" y="180" width="90" height="70" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="65.0" y="210.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Super-</text>
+<text x="65.0" y="231.1" font-size="15" text-anchor="middle" fill="#1d2433">block</text>
+<rect x="110" y="180" width="170" height="70" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="195.0" y="210.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Inodes</text>
+<text x="195.0" y="231.1" font-size="15" text-anchor="middle" fill="#1d2433">32-byte slots</text>
+<rect x="280" y="180" width="90" height="70" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="325.0" y="210.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Tail</text>
+<text x="325.0" y="231.1" font-size="15" text-anchor="middle" fill="#1d2433">inline</text>
+<rect x="370" y="180" width="360" height="70" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="550.0" y="210.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Data or physical clusters</text>
+<text x="550.0" y="231.1" font-size="15" text-anchor="middle" fill="#1d2433">variable in, 4 KiB (or more) out</text>
+<rect x="730" y="180" width="170" height="70" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="815.0" y="210.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Inodes</text>
+<text x="815.0" y="231.1" font-size="15" text-anchor="middle" fill="#1d2433">+ inline tails</text>
+<rect x="900" y="180" width="280" height="70" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1040.0" y="210.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Data or physical</text>
+<text x="1040.0" y="231.1" font-size="15" text-anchor="middle" fill="#1d2433">clusters</text>
+<text x="20" y="305" font-size="18" text-anchor="start" fill="#1d2433" font-weight="bold">One random read of 4 KiB in a compressed file</text>
+<rect x="20" y="320" width="560" height="70" rx="4" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="300.0" y="349.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">SquashFS: fixed input, variable output</text>
+<text x="300.0" y="371.9" font-size="16" text-anchor="middle" fill="#1d2433">read the whole compressed block, decompress 128 KiB</text>
+<rect x="620" y="320" width="560" height="70" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="900.0" y="349.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">EROFS: variable input, fixed output</text>
+<text x="900.0" y="371.9" font-size="16" text-anchor="middle" fill="#1d2433">read one aligned cluster, decompress what it holds</text>
+<text x="20" y="425" font-size="17" text-anchor="start" fill="#1d2433">Larger units compress better and cost more for each small read. Both formats let you choose: mksquashfs -b, mkfs.erofs -C.</text>
+<text x="20" y="455" font-size="17" text-anchor="start" fill="#1d2433">EROFS can decompress in place, in the folios of the page cache. An uncompressed file is read straight into it.</text>
+<text x="20" y="485" font-size="17" text-anchor="start" fill="#1d2433">Neither format stores checksums of file data: put dm-verity below the image to detect corruption and tampering.</text>
+</svg>

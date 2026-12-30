@@ -1,0 +1,18 @@
+%%{init: {"sequence": {"messageMargin": 16, "mirrorActors": false, "diagramMarginY": 4, "boxMargin": 4}}}%%
+sequenceDiagram
+    participant U as mount.nfs
+    participant N as fs/nfs
+    participant R as sunrpc
+    participant S as NFS server
+    U->>N: mount(2): vers=4.2,addr=,clientaddr=
+    N->>N: nfs4_create_server(), nfs_get_client()
+    N->>R: rpc_create(): TCP, NULL call
+    N->>S: EXCHANGE_ID (client owner string)
+    S-->>N: client ID
+    N->>S: CREATE_SESSION (slots, maximum sizes)
+    N->>S: RECLAIM_COMPLETE
+    N->>S: PUTROOTFH, GETFH, GETATTR
+    S-->>N: pseudo-root file handle, fsid
+    N->>N: do_nfs4_mount(): private mount of server:/
+    N->>S: LOOKUP for each component of the path
+    N-->>U: fc->root is the dentry of the export

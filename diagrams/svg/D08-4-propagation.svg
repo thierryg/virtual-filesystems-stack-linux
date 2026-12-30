@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="DejaVu Sans" fill="#1d2433">
+<rect x="10" y="10" width="490" height="480" rx="8" fill="#f7f9fc" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="30" y="40" font-size="18" font-weight="bold" xml:space="preserve">Host mount namespace</text>
+<rect x="700" y="10" width="490" height="480" rx="8" fill="#f7f9fc" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="720" y="40" font-size="18" font-weight="bold" xml:space="preserve">Child mount namespace</text>
+<rect x="30" y="60" width="450" height="80" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="44" y="86" font-size="16" font-weight="bold" xml:space="preserve">/shared   shared:10</text>
+<text x="44" y="116" font-size="15" xml:space="preserve">peer group 10</text>
+<rect x="720" y="60" width="450" height="80" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="734" y="86" font-size="16" font-weight="bold" xml:space="preserve">/shared   shared:10</text>
+<text x="734" y="116" font-size="15" xml:space="preserve">same peer group: receives and sends</text>
+<text x="600" y="88" font-size="16" text-anchor="middle" xml:space="preserve">both ways</text>
+<rect x="30" y="168" width="450" height="80" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="44" y="194" font-size="16" font-weight="bold" xml:space="preserve">/slave   shared:11</text>
+<text x="44" y="224" font-size="15" xml:space="preserve">peer group 11</text>
+<rect x="720" y="168" width="450" height="80" rx="8" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="734" y="194" font-size="16" font-weight="bold" xml:space="preserve">/slave   master:11</text>
+<text x="734" y="224" font-size="15" xml:space="preserve">receives from group 11, sends nothing</text>
+<text x="600" y="196" font-size="16" text-anchor="middle" xml:space="preserve">one way</text>
+<rect x="30" y="276" width="450" height="80" rx="8" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="44" y="302" font-size="16" font-weight="bold" xml:space="preserve">/private   (no tag)</text>
+<text x="44" y="332" font-size="15" xml:space="preserve">mounts stay here</text>
+<rect x="720" y="276" width="450" height="80" rx="8" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="734" y="302" font-size="16" font-weight="bold" xml:space="preserve">/private   (no tag)</text>
+<text x="734" y="332" font-size="15" xml:space="preserve">mounts stay here</text>
+<text x="600" y="322" font-size="16" text-anchor="middle" xml:space="preserve">nothing</text>
+<rect x="30" y="384" width="450" height="80" rx="8" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="44" y="410" font-size="16" font-weight="bold" xml:space="preserve">/unbindable   unbindable</text>
+<text x="44" y="440" font-size="15" xml:space="preserve">private, and refuses to be bind-mounted</text>
+<rect x="720" y="384" width="450" height="80" rx="8" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="734" y="410" font-size="16" font-weight="bold" xml:space="preserve">/unbindable   unbindable</text>
+<text x="734" y="440" font-size="15" xml:space="preserve">still copied with the namespace</text>
+<text x="600" y="430" font-size="16" text-anchor="middle" xml:space="preserve">nothing</text>
+<path d="M488,104 L712,104" fill="none" stroke="#4a6fa5" stroke-width="3"/>
+<path d="M712.0,104.0 L701.0,109.5 L701.0,98.5 z" fill="#4a6fa5"/>
+<path d="M488.0,104.0 L499.0,98.5 L499.0,109.5 z" fill="#4a6fa5"/>
+<path d="M488,212 L712,212" fill="none" stroke="#4a6fa5" stroke-width="3"/>
+<path d="M712.0,212.0 L701.0,217.5 L701.0,206.5 z" fill="#4a6fa5"/>
+</svg>

@@ -1,0 +1,10 @@
+; Buffered sequential reads of 16 KiB: the page cache readahead decides the I/O size.
+[global]
+include common.fio
+
+[scan]
+rw=read
+bs=16k
+ioengine=psync
+direct=0
+invalidate=1

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="DejaVu Sans">
+<!-- ext4: block groups, then one group, then one inode and its extent tree -->
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4a6fa5"/></marker></defs>
+<text x="20" y="30" font-size="18" text-anchor="start" fill="#1d2433" font-weight="bold">Filesystem: block groups of 32768 blocks (128 MiB with 4 KiB blocks)</text>
+<rect x="20" y="45" width="190" height="50" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="115.0" y="76.0" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Group 0</text>
+<rect x="224" y="45" width="190" height="50" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="319.0" y="76.0" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Group 1</text>
+<rect x="428" y="45" width="190" height="50" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="523.0" y="76.0" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Group 2</text>
+<rect x="632" y="45" width="190" height="50" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="727.0" y="76.0" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Group 3</text>
+<rect x="836" y="45" width="130" height="50" rx="4" fill="#fff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="901.0" y="76.0" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">...</text>
+<rect x="980" y="45" width="190" height="50" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1075.0" y="76.0" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Group N</text>
+<line x1="20" y1="95" x2="20" y2="160" stroke="#4a6fa5" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="210" y1="95" x2="1180" y2="160" stroke="#4a6fa5" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="20" y="150" font-size="15" text-anchor="middle" fill="#1d2433"></text>
+<rect x="20" y="165" width="170" height="70" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="105.0" y="195.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Superblock</text>
+<text x="105.0" y="216.1" font-size="15" text-anchor="middle" fill="#1d2433">offset 1024</text>
+<rect x="190" y="165" width="150" height="70" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="265.0" y="195.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Group</text>
+<text x="265.0" y="216.1" font-size="15" text-anchor="middle" fill="#1d2433">descriptors</text>
+<rect x="340" y="165" width="140" height="70" rx="4" fill="#fff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="410.0" y="195.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Reserved</text>
+<text x="410.0" y="216.1" font-size="15" text-anchor="middle" fill="#1d2433">GDT blocks</text>
+<rect x="480" y="165" width="110" height="70" rx="4" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="535.0" y="195.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Block</text>
+<text x="535.0" y="216.1" font-size="15" text-anchor="middle" fill="#1d2433">bitmap</text>
+<rect x="590" y="165" width="110" height="70" rx="4" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="645.0" y="195.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Inode</text>
+<text x="645.0" y="216.1" font-size="15" text-anchor="middle" fill="#1d2433">bitmap</text>
+<rect x="700" y="165" width="180" height="70" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="790.0" y="195.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Inode table</text>
+<text x="790.0" y="216.1" font-size="15" text-anchor="middle" fill="#1d2433">256 bytes each</text>
+<rect x="880" y="165" width="300" height="70" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1030.0" y="195.1" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">Data blocks</text>
+<text x="1030.0" y="216.1" font-size="15" text-anchor="middle" fill="#1d2433">most of the group</text>
+<text x="20" y="262" font-size="16" text-anchor="start" fill="#1d2433">flex_bg gathers the bitmaps and inode tables of several groups, so that data stays contiguous.</text>
+<rect x="20" y="300" width="250" height="170" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="145.0" y="357.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Inode</text>
+<text x="145.0" y="379.9" font-size="16" text-anchor="middle" fill="#1d2433">mode, size, times</text>
+<text x="145.0" y="401.9" font-size="16" text-anchor="middle" fill="#1d2433">links, flags</text>
+<text x="145.0" y="423.9" font-size="16" text-anchor="middle" fill="#1d2433">i_block: 60 bytes</text>
+<rect x="340" y="300" width="250" height="170" rx="4" fill="#fff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="465.0" y="357.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Extent tree root</text>
+<text x="465.0" y="379.9" font-size="16" text-anchor="middle" fill="#1d2433">header + 4 entries</text>
+<text x="465.0" y="401.9" font-size="16" text-anchor="middle" fill="#1d2433">in the inode, or</text>
+<text x="465.0" y="423.9" font-size="16" text-anchor="middle" fill="#1d2433">60 bytes of inline data</text>
+<rect x="660" y="300" width="230" height="70" rx="4" fill="#fff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="775.0" y="329.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Index block</text>
+<text x="775.0" y="351.9" font-size="16" text-anchor="middle" fill="#1d2433">for large files</text>
+<rect x="660" y="400" width="230" height="70" rx="4" fill="#fff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="775.0" y="429.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Extent</text>
+<text x="775.0" y="451.9" font-size="16" text-anchor="middle" fill="#1d2433">start, length, block</text>
+<rect x="960" y="300" width="220" height="170" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1070.0" y="357.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Data blocks</text>
+<text x="1070.0" y="379.9" font-size="16" text-anchor="middle" fill="#1d2433">one extent covers</text>
+<text x="1070.0" y="401.9" font-size="16" text-anchor="middle" fill="#1d2433">up to 32768 blocks</text>
+<text x="1070.0" y="423.9" font-size="16" text-anchor="middle" fill="#1d2433">(128 MiB)</text>
+<line x1="270" y1="385" x2="340" y2="385" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+<line x1="590" y1="345" x2="660" y2="335" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+<line x1="590" y1="425" x2="660" y2="435" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+<line x1="775" y1="370" x2="775" y2="400" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+<line x1="890" y1="435" x2="960" y2="435" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+</svg>

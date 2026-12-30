@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 500" width="1300" height="500">
+<rect width="1300" height="500" fill="#ffffff"/>
+<rect x="130" y="6" width="284" height="40" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="272.0" y="32.1" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Buffered read/write</text>
+<rect x="422" y="6" width="284" height="40" rx="4" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="564.0" y="32.1" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">Direct I/O</text>
+<rect x="714" y="6" width="284" height="40" rx="4" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="856.0" y="32.1" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">mmap()</text>
+<rect x="1006" y="6" width="284" height="40" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1148.0" y="32.1" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">io_uring</text>
+<rect x="4" y="56" width="1292" height="66" rx="4" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="14" y="95" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Entry</text>
+<text x="272" y="95" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">system call per request</text>
+<text x="564" y="95" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">system call per request</text>
+<text x="856" y="84" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">page fault, then</text>
+<text x="856" y="106" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">plain loads and stores</text>
+<text x="1148" y="84" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">one call for many requests</text>
+<text x="1148" y="106" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">or none with SQPOLL</text>
+<rect x="4" y="129" width="1292" height="66" rx="4" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="14" y="168" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Page cache</text>
+<text x="272" y="157" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<text x="272" y="179" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">copy to or from user memory</text>
+<text x="564" y="157" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">bypassed, but kept coherent</text>
+<text x="564" y="179" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">no copy, DMA to user pages</text>
+<text x="856" y="157" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes, mapped into the process</text>
+<text x="856" y="179" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">no copy</text>
+<text x="1148" y="157" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes, or bypassed with O_DIRECT</text>
+<text x="1148" y="179" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">same as the call it carries</text>
+<rect x="4" y="202" width="1292" height="66" rx="4" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="14" y="241" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Waits</text>
+<text x="272" y="230" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">read: on a miss</text>
+<text x="272" y="252" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">write: when throttled</text>
+<text x="564" y="241" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">always, for the device</text>
+<text x="856" y="230" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">on a major fault</text>
+<text x="856" y="252" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">(no way to say no)</text>
+<text x="1148" y="230" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">in the completion queue</text>
+<text x="1148" y="252" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">issue is IOCB_NOWAIT first</text>
+<rect x="4" y="275" width="1292" height="66" rx="4" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="14" y="314" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Locks</text>
+<text x="272" y="303" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">read: none on ext4</text>
+<text x="272" y="325" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">write: exclusive i_rwsem</text>
+<text x="564" y="303" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">write: shared i_rwsem if no</text>
+<text x="564" y="325" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">allocation or size change</text>
+<text x="856" y="303" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">invalidate_lock on a miss</text>
+<text x="856" y="325" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">folio lock on first write</text>
+<text x="1148" y="314" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">same as the call it carries</text>
+<rect x="4" y="348" width="1292" height="66" rx="4" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="14" y="387" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Rules</text>
+<text x="272" y="387" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">none</text>
+<text x="564" y="376" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">offset, length, address aligned</text>
+<text x="564" y="398" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">see STATX_DIOALIGN</text>
+<text x="856" y="376" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">file size fixes the mapping</text>
+<text x="856" y="398" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">SIGBUS after truncate</text>
+<text x="1148" y="387" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">buffers live until completion</text>
+<rect x="4" y="421" width="1292" height="66" rx="4" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="14" y="460" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Good for</text>
+<text x="272" y="460" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">most programs</text>
+<text x="564" y="449" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">databases, own cache</text>
+<text x="564" y="471" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">large streaming copies</text>
+<text x="856" y="449" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">shared libraries, random read</text>
+<text x="856" y="471" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">read-mostly indexes</text>
+<text x="1148" y="449" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">many requests in flight</text>
+<text x="1148" y="471" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">storage servers</text>
+</svg>

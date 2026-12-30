@@ -1,0 +1,12 @@
+; 4 KiB file writes followed by fsync() or fdatasync(): the commit path of a database or a log.
+; filename must be a file of a mounted file system.
+[global]
+include common.fio
+
+[commit]
+rw=write
+bs=4k
+ioengine=psync
+direct=0
+fsync=${FSYNC}
+fdatasync=${FDATASYNC}

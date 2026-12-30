@@ -1,0 +1,19 @@
+#!/usr/bin/env bpftrace
+/*
+ * lifetime.bt - order of the calls that end the life of a file, for one command name.
+ *
+ *   bpftrace lifetime.bt COMM
+ *
+ * fput() defers its work, so __fput() runs when the task returns to user space.
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+kprobe:vfs_unlink   /comm == str($1)/ { printf("vfs_unlink\n"); }
+kprobe:d_delete      /comm == str($1)/ { printf("  d_delete\n"); }
+kprobe:evict /comm == str($1)/
+{
+	$i = (struct inode *)arg0;
+	printf("  evict             ino %lu, i_nlink %u, %d MiB\n", $i->i_ino, $i->i_nlink,
+	       $i->i_size >> 20);
+}
+kprobe:ext4_evict_inode /comm == str($1)/ { printf("    ext4_evict_inode\n"); }
+kprobe:ext4_truncate    /comm == str($1)/ { printf("      ext4_truncate, the blocks are freed here\n"); }

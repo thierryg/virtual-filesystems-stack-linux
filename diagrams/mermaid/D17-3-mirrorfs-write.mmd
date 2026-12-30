@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant A as Application
+  participant K as Kernel, fs/fuse
+  participant M as mirrorfs
+  participant L as Lower filesystem
+  Note over A,L: Write-through, the default
+  A->>K: write(fd, 4 KiB)
+  K->>M: WRITE, 4 KiB
+  M->>L: splice() or pwrite()
+  K-->>A: returns, page cached and clean
+  Note over A,L: Writeback cache
+  A->>K: write(fd, 4 KiB), repeated
+  K-->>A: returns, pages dirty
+  K->>M: later, fsync() or close(): WRITE, many pages
+  M->>L: splice() or pwrite()

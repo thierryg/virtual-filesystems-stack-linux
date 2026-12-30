@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant A as Application
+    participant V as vfs_read()
+    participant P as Page cache<br/>mm/filemap.c
+    participant F as Filesystem
+    participant B as Block layer<br/>and device
+    A->>V: read(fd, buf, len)
+    V->>P: f_op->read_iter(), then filemap_read()
+    P->>P: filemap_get_read_batch(): RCU lookup in i_pages
+    alt Hit: folio is uptodate
+        Note over P,F: no lock, only a folio reference
+    else Miss
+        P->>P: page_cache_sync_ra(): add locked folios
+        P->>F: a_ops->readahead()
+        F->>B: submit_bio()
+        P->>P: folio_put_wait_locked(): sleep
+        B-->>P: end_io: set uptodate, unlock, wake
+    end
+    P->>A: copy_folio_to_iter()
+    V-->>A: bytes read

@@ -1,0 +1,36 @@
+// D16-1: components of FUSE and the path of one request
+digraph fuse {
+  graph [rankdir=TB, newrank=true, fontname="DejaVu Sans", fontsize=17, fontcolor="#1d2433", nodesep=0.45, ranksep=0.75, margin=0.05];
+  node  [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=15, color="#4a6fa5", fontcolor="#1d2433", fillcolor="#eef3fb", margin="0.16,0.10"];
+  edge  [color="#4a6fa5", fontname="DejaVu Sans", fontsize=14, fontcolor="#1d2433"];
+
+  app   [label="Application\nopen() read() write()"];
+  fm    [label="fusermount3\nsetuid root: mounts", fillcolor="#fcf1f1"];
+  subgraph cluster_server {
+    label="FUSE server process"; style="rounded"; color="#4a6fa5";
+    lib   [label="libfuse session\nthreads, decode, reply", fillcolor="#dff3e4"];
+    fsimp [label="Your handlers\nlookup, read, write", fillcolor="#dff3e4"];
+  }
+  store [label="Anything: files,\nnetwork, database", fillcolor="#f6f2fb"];
+  subgraph cluster_kernel {
+    label="Kernel"; style="rounded"; color="#4a6fa5";
+    vfs   [label="VFS\ndentry, inode, page cache"];
+    fuse  [label="fs/fuse\nturns operations\ninto requests", fillcolor="#fff4e0"];
+    dev   [label="/dev/fuse\nqueues of the connection", fillcolor="#fff4e0"];
+    ring  [label="io_uring queues\none per CPU, optional", fillcolor="#fff4e0", style="filled,rounded,dashed"];
+    lower [label="Backing filesystem\next4, NFS, ..."];
+  }
+  { rank=same; app; fm; lib; fsimp; store; }
+  { rank=same; vfs; fuse; dev; ring; }
+
+  app -> vfs [label="1 system call", weight=5];
+  vfs -> fuse [label="2 method"];
+  fuse -> dev [label="3 request"];
+  lib -> dev [label="4 read()   \n6 write()   ", dir=both, weight=5];
+  lib -> ring [style=dashed, dir=both];
+  lib -> fsimp [label="5 callback", dir=both];
+  fsimp -> store [dir=both];
+  dev -> ring [style=invis];
+  fuse -> lower [style=dashed, label=" passthrough"];
+  fm -> fuse [style=dotted, label=" mount"];
+}

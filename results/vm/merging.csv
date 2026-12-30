@@ -1,0 +1,5 @@
+part,case,job,scheduler,iodepth,rw,iops,spread_pct,mib_s,p50_us,p95_us,p99_us,p999_us,max_us,cpu_us_per_io,req_kib,merged_pct,runs
+merging,none_seq-batch_nomerges-2,batch,none,1,write,14035.99,1.69,54.85,2244.61,2375.68,2539.52,4112.38,4159.66,12.22,4.0,0.0,3
+merging,mq-deadline_seq-batch_nomerges-0,batch,mq-deadline,1,write,28864.63,0.93,112.78,1089.54,1138.69,1253.38,1925.12,2148.51,22.21,128.0,96.88,3
+merging,none_seq-batch_nomerges-0,batch,none,1,write,29062.99,1.52,113.55,1089.54,1122.3,1204.22,1777.66,2192.98,29.35,128.0,96.88,3
+merging,mq-deadline_seq-batch_nomerges-2,batch,mq-deadline,1,write,14675.73,1.0,57.35,2146.3,2244.61,2408.45,2965.5,3280.81,2.96,4.0,0.0,3

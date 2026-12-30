@@ -1,0 +1,374 @@
+{
+ "system": {
+  "kernel": "7.4.0-perf",
+  "machine": "x86_64",
+  "cpus": 4,
+  "device": "/dev/vda",
+  "scheduler": "[none] mq-deadline kyber bfq",
+  "mem_kib": 6077344,
+  "args": {
+   "dev": "/dev/vda",
+   "limit": 256,
+   "runs": 10,
+   "repeat": 3,
+   "count": 2000,
+   "formats": "ext4,f2fs,erofs,erofs-lz4hc,erofs-lz4hc-64k,erofs-lzma,squashfs-lz4hc,squashfs-zstd,squashfs-xz",
+   "output": "out/lab06.json"
+  },
+  "tree_files": 5621,
+  "tree_bytes": 515370771
+ },
+ "results": [
+  {
+   "format": "ext4",
+   "fstype": "ext4",
+   "build_s": 11.36,
+   "image_bytes": 557826048,
+   "used_bytes": 529063936,
+   "same_content": true,
+   "write_error": "No space left on device",
+   "mount_ms": [
+    41.614,
+    10.545,
+    6.217,
+    6.448,
+    5.496,
+    5.749,
+    5.57,
+    5.633,
+    5.193,
+    4.497
+   ],
+   "walk_ms": [
+    101.0,
+    99.1,
+    100.5
+   ],
+   "walk_disk_bytes": 4567040,
+   "entries": 6360,
+   "read_s": [
+    1.509,
+    1.365,
+    1.501
+   ],
+   "read_bytes": 515370771,
+   "read_disk_bytes": 530432000,
+   "rand_p50_us": 100.3,
+   "rand_p99_us": 153.3,
+   "rand_count": 2000,
+   "rand_disk_bytes": 8056832
+  },
+  {
+   "format": "f2fs",
+   "fstype": "f2fs",
+   "build_s": 2.41,
+   "image_bytes": 907273884,
+   "used_bytes": 616550400,
+   "same_content": true,
+   "write_error": null,
+   "mount_ms": [
+    3.053,
+    3.194,
+    3.1,
+    3.146,
+    2.947,
+    3.04,
+    3.227,
+    2.971,
+    2.757,
+    3.013
+   ],
+   "walk_ms": [
+    208.7,
+    208.8,
+    208.4
+   ],
+   "walk_disk_bytes": 29196288,
+   "entries": 6358,
+   "read_s": [
+    2.377,
+    1.623,
+    1.516
+   ],
+   "read_bytes": 515370771,
+   "read_disk_bytes": 547954688,
+   "rand_p50_us": 98.2,
+   "rand_p99_us": 229.4,
+   "rand_count": 2000,
+   "rand_disk_bytes": 8163328
+  },
+  {
+   "format": "erofs",
+   "fstype": "erofs",
+   "build_s": 0.13,
+   "image_bytes": 516153344,
+   "used_bytes": 516153344,
+   "same_content": true,
+   "write_error": "Read-only file system",
+   "mount_ms": [
+    0.94,
+    1.082,
+    1.284,
+    1.066,
+    0.935,
+    1.182,
+    1.133,
+    1.277,
+    1.127,
+    1.09
+   ],
+   "walk_ms": [
+    269.6,
+    278.8,
+    262.6
+   ],
+   "walk_disk_bytes": 10383360,
+   "entries": 6358,
+   "read_s": [
+    1.43,
+    1.359,
+    1.376
+   ],
+   "read_bytes": 515370771,
+   "read_disk_bytes": 516149248,
+   "rand_p50_us": 100.5,
+   "rand_p99_us": 160.5,
+   "rand_count": 2000,
+   "rand_disk_bytes": 8077312
+  },
+  {
+   "format": "erofs-lz4hc",
+   "fstype": "erofs",
+   "build_s": 3.06,
+   "image_bytes": 294371328,
+   "used_bytes": 294371328,
+   "same_content": true,
+   "write_error": "Read-only file system",
+   "mount_ms": [
+    1.078,
+    1.16,
+    0.963,
+    1.089,
+    1.241,
+    1.106,
+    1.005,
+    1.178,
+    1.098,
+    1.143
+   ],
+   "walk_ms": [
+    163.5,
+    165.3,
+    163.4
+   ],
+   "walk_disk_bytes": 6066176,
+   "entries": 6358,
+   "read_s": [
+    0.92,
+    0.99,
+    1.064
+   ],
+   "read_bytes": 515370771,
+   "read_disk_bytes": 294367232,
+   "rand_p50_us": 105.4,
+   "rand_p99_us": 227.8,
+   "rand_count": 2000,
+   "rand_disk_bytes": 12140544
+  },
+  {
+   "format": "erofs-lz4hc-64k",
+   "fstype": "erofs",
+   "build_s": 2.76,
+   "image_bytes": 259190784,
+   "used_bytes": 259190784,
+   "same_content": true,
+   "write_error": "Read-only file system",
+   "mount_ms": [
+    1.13,
+    1.203,
+    1.208,
+    1.127,
+    1.284,
+    1.268,
+    1.244,
+    1.152,
+    1.199,
+    1.163
+   ],
+   "walk_ms": [
+    173.3,
+    165.7,
+    162.3
+   ],
+   "walk_disk_bytes": 5971968,
+   "entries": 6358,
+   "read_s": [
+    0.953,
+    0.923,
+    1.061
+   ],
+   "read_bytes": 515370771,
+   "read_disk_bytes": 259186688,
+   "rand_p50_us": 271.4,
+   "rand_p99_us": 885.4,
+   "rand_count": 2000,
+   "rand_disk_bytes": 67985408
+  },
+  {
+   "format": "erofs-lzma",
+   "fstype": "erofs",
+   "build_s": 22.72,
+   "image_bytes": 229122048,
+   "used_bytes": 229122048,
+   "same_content": true,
+   "write_error": "Read-only file system",
+   "mount_ms": [
+    1.251,
+    1.559,
+    2.426,
+    1.486,
+    1.599,
+    1.498,
+    1.214,
+    1.342,
+    1.658,
+    1.577
+   ],
+   "walk_ms": [
+    164.7,
+    178.6,
+    159.6
+   ],
+   "walk_disk_bytes": 5869568,
+   "entries": 6358,
+   "read_s": [
+    6.807,
+    6.787,
+    7.025
+   ],
+   "read_bytes": 515370771,
+   "read_disk_bytes": 229117952,
+   "rand_p50_us": 405.9,
+   "rand_p99_us": 655.8,
+   "rand_count": 2000,
+   "rand_disk_bytes": 14462976
+  },
+  {
+   "format": "squashfs-lz4hc",
+   "fstype": "squashfs",
+   "build_s": 11.01,
+   "image_bytes": 233906176,
+   "used_bytes": 233963520,
+   "same_content": true,
+   "write_error": "Read-only file system",
+   "mount_ms": [
+    2.351,
+    2.219,
+    2.113,
+    2.593,
+    2.715,
+    2.91,
+    2.774,
+    2.455,
+    2.83,
+    2.585
+   ],
+   "walk_ms": [
+    57.8,
+    56.0,
+    53.3
+   ],
+   "walk_disk_bytes": 595968,
+   "entries": 6358,
+   "read_s": [
+    2.442,
+    2.69,
+    2.803
+   ],
+   "read_bytes": 515370771,
+   "read_disk_bytes": 259307520,
+   "rand_p50_us": 331.2,
+   "rand_p99_us": 1149.3,
+   "rand_count": 2000,
+   "rand_disk_bytes": 81255424
+  },
+  {
+   "format": "squashfs-zstd",
+   "fstype": "squashfs",
+   "build_s": 11.88,
+   "image_bytes": 193761280,
+   "used_bytes": 193855488,
+   "same_content": true,
+   "write_error": "Read-only file system",
+   "mount_ms": [
+    2.064,
+    1.91,
+    1.72,
+    1.814,
+    1.654,
+    1.873,
+    2.374,
+    1.984,
+    2.014,
+    1.948
+   ],
+   "walk_ms": [
+    58.5,
+    56.2,
+    55.7
+   ],
+   "walk_disk_bytes": 480256,
+   "entries": 6358,
+   "read_s": [
+    1.936,
+    2.189,
+    2.155
+   ],
+   "read_bytes": 515370771,
+   "read_disk_bytes": 218107904,
+   "rand_p50_us": 411.4,
+   "rand_p99_us": 1396.6,
+   "rand_count": 2000,
+   "rand_disk_bytes": 67973120
+  },
+  {
+   "format": "squashfs-xz",
+   "fstype": "squashfs",
+   "build_s": 22.15,
+   "image_bytes": 184176640,
+   "used_bytes": 184287232,
+   "same_content": true,
+   "write_error": "Read-only file system",
+   "mount_ms": [
+    2.66,
+    2.463,
+    2.426,
+    2.723,
+    2.564,
+    3.112,
+    2.405,
+    2.815,
+    2.751,
+    2.782
+   ],
+   "walk_ms": [
+    85.7,
+    81.0,
+    70.9
+   ],
+   "walk_disk_bytes": 463872,
+   "entries": 6358,
+   "read_s": [
+    9.682,
+    9.77,
+    9.759
+   ],
+   "read_bytes": 515370771,
+   "read_disk_bytes": 208346112,
+   "rand_p50_us": 1151.6,
+   "rand_p99_us": 6425.6,
+   "rand_count": 2000,
+   "rand_disk_bytes": 64839680
+  }
+ ]
+}

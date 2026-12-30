@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant P as Page cache
+    participant F as ext4
+    participant B as Block core
+    participant Q as blk-mq
+    participant D as Driver
+    P->>F: readahead(): locked folios
+    Note over F: ext4_map_blocks()<br/>bio_add_folio()
+    F->>B: submit_bio()
+    B->>Q: blk_mq_submit_bio()
+    Note over Q: split, merge, tag, plug
+    P->>Q: blk_finish_plug()
+    Q->>D: queue_rq(): start the request
+    Note over D: DMA, then interrupt
+    D->>Q: blk_mq_complete_request()
+    Q->>D: complete()
+    D->>B: blk_mq_end_request()
+    B->>F: bio_endio(): mpage_end_io()
+    F->>P: folio_end_read()

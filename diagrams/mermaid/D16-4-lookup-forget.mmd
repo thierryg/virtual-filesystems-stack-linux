@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant A as Application
+  participant K as Kernel fs/fuse
+  participant S as Server, low-level API
+  A->>K: open("f")
+  K->>S: LOOKUP parent=1 "f"
+  S-->>K: nodeid=42 (server: nlookup=1)
+  K->>S: OPEN nodeid=42, reply fh=7
+  A->>K: unlink("f")
+  K->>S: UNLINK parent=1 "f"
+  Note over S: the name is gone, inode 42 stays
+  A->>K: read(fd)
+  K->>S: READ nodeid=42, data still valid
+  A->>K: close(fd)
+  K->>S: RELEASE fh=7, then FORGET nodeid=42 nlookup=1
+  Note over S: nlookup is 0: free inode 42 and its blocks

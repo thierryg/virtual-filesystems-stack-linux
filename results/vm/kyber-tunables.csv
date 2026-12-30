@@ -1,0 +1,9 @@
+part,case,job,scheduler,iodepth,rw,iops,spread_pct,mib_s,p50_us,p95_us,p99_us,p999_us,max_us,cpu_us_per_io,req_kib,merged_pct,runs
+kyber-tunables,kyber_reader-direct-writer_read_lat_nsec-8000000,reader,kyber,64,read,247.18,0.38,0.97,4145.15,4292.61,5668.86,6127.62,6466.53,18.08,112.14,0.0,3
+kyber-tunables,kyber_reader-direct-writer_read_lat_nsec-8000000,writer,kyber,64,write,1676.97,0.28,210.41,37486.59,74973.18,104333.31,149946.37,194855.72,18.08,112.14,0.0,3
+kyber-tunables,kyber_reader-direct-writer_read_lat_nsec-32000000,reader,kyber,64,read,246.7,0.81,0.96,4112.38,4227.07,5734.4,6193.15,7107.71,15.91,112.21,0.0,3
+kyber-tunables,kyber_reader-direct-writer_read_lat_nsec-32000000,writer,kyber,64,write,1679.79,0.06,210.76,37486.59,74973.18,102236.16,147849.22,199277.79,15.91,112.21,0.0,3
+kyber-tunables,kyber_reader-direct-writer_read_lat_nsec-2000000,reader,kyber,64,read,268.15,1.98,1.05,4112.38,4227.07,5603.33,6324.22,6745.03,17.45,110.77,0.0,3
+kyber-tunables,kyber_reader-direct-writer_read_lat_nsec-2000000,writer,kyber,64,write,1620.47,0.36,203.34,37486.59,81264.64,115867.65,162529.28,231713.01,17.45,110.77,0.0,3
+kyber-tunables,kyber_reader-direct-writer_read_lat_nsec-1000000,reader,kyber,64,read,268.05,0.51,1.05,4112.38,4227.07,4751.36,6127.62,6187.77,17.03,110.78,0.0,3
+kyber-tunables,kyber_reader-direct-writer_read_lat_nsec-1000000,writer,kyber,64,write,1620.8,0.3,203.38,37486.59,81264.64,112721.92,164626.43,234974.83,17.03,110.78,0.0,3

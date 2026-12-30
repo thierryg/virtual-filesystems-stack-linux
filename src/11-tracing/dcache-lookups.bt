@@ -1,0 +1,19 @@
+#!/usr/bin/env bpftrace
+/*
+ * dcache-lookups.bt - count dentry cache lookups by mode and by result, for one command name.
+ *
+ *   dcache-lookups.bt COMM        stop with Ctrl-C, or run with -c 'command'
+ *
+ * Teaches: how often path walks stay in RCU mode, and what a miss costs.
+ *   rcu hit / rcu miss   __d_lookup_rcu(): lockless lookup during RCU-walk
+ *   ref hit / ref miss   __d_lookup(): lookup with d_lock during ref-walk
+ *                        (d_alloc_parallel() calls it again, so a miss can count twice)
+ *   new dentry           d_alloc_parallel(): the filesystem is about to be asked
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+kretprobe:__d_lookup_rcu /comm == str($1) && retval/  { @lookups["rcu hit"] = count(); }
+kretprobe:__d_lookup_rcu /comm == str($1) && !retval/ { @lookups["rcu miss"] = count(); }
+kretprobe:__d_lookup     /comm == str($1) && retval/  { @lookups["ref hit"] = count(); }
+kretprobe:__d_lookup     /comm == str($1) && !retval/ { @lookups["ref miss"] = count(); }
+kprobe:d_alloc_parallel  /comm == str($1)/ { @lookups["new dentry"] = count(); }

@@ -1,0 +1,32 @@
+classDiagram
+  direction LR
+  class fuse {
+    fuse_operations op
+    node table
+    fuse_config conf
+  }
+  class fuse_session {
+    fuse_lowlevel_ops op
+    int fd of /dev/fuse
+    fuse_conn_info conn
+  }
+  class fuse_req_t {
+    unique, fuse_ctx
+  }
+  class node {
+    nodeid, name, parent
+    nlookup, open_count
+  }
+  class fuse_file_info {
+    uint64_t fh
+    direct_io, keep_cache
+  }
+  class fuse_conn_info {
+    capable_ext, want_ext
+    max_write, request_timeout
+  }
+  fuse "1" *-- "1" fuse_session : owns
+  fuse "1" *-- "*" node : name table
+  fuse_session "1" *-- "1" fuse_conn_info : negotiated
+  fuse_session "1" --> "*" fuse_req_t : delivers
+  fuse_req_t ..> fuse_file_info : open, read, write

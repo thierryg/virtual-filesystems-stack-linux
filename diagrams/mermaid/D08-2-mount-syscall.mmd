@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant U as mount(8)
+    participant N as fs/namespace.c
+    participant F as fs/filesystems.c
+    participant C as fs/fs_context.c
+    participant D as ext4, fs/super.c
+    U->>N: mount(source, target, type, ...)
+    Note over N: path_mount(): may_mount()<br/>flags: SB_*, MNT_*
+    N->>F: do_new_mount(): get_fs_type()
+    F-->>N: type, module loaded if needed
+    N->>C: fs_context_for_mount(), parse options
+    C->>D: init_fs_context(), parse_param()
+    N->>D: mount_capable(), then vfs_get_tree()
+    D-->>N: fc->root, superblock active
+    Note over N: vfs_create_mount()<br/>do_add_mount(), propagation
+    N-->>U: 0, or one errno for any failure

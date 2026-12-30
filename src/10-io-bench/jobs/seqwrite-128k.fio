@@ -1,0 +1,8 @@
+; 128 KiB sequential writes: throughput. DESTROYS DATA.
+[global]
+include common.fio
+
+[seqwrite]
+rw=write
+bs=128k
+iodepth=${IODEPTH}

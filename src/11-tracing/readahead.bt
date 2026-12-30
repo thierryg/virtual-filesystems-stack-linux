@@ -1,0 +1,20 @@
+#!/usr/bin/env bpftrace
+/*
+ * readahead.bt - print each readahead decision for one command name.
+ *
+ *   readahead.bt COMM             stop with Ctrl-C, or run with -c 'command'
+ *
+ * Teaches: sync readahead (a miss) against async readahead (a marked page was reached),
+ * and the growth of the window. "size" is the window just computed, in pages.
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+BEGIN { printf("%-6s %8s %6s %8s %6s\n", "why", "index", "size", "async", "max"); }
+tracepoint:readahead:page_cache_sync_ra  /comm == str($1)/ { @why[tid] = "sync"; }
+tracepoint:readahead:page_cache_async_ra /comm == str($1)/ { @why[tid] = "async"; }
+tracepoint:readahead:page_cache_ra_order /comm == str($1)/
+{
+	printf("%-6s %8d %6d %8d %6d\n", @why[tid], args.index, args.size, args.async_size,
+	       args.ra_pages);
+}
+END { clear(@why); }

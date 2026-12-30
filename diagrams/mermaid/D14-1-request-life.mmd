@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant S as Submitter<br/>blk-mq.c
+    participant C as Dispatch<br/>blk-mq-sched.c
+    participant E as Scheduler<br/>elevator_mq_ops
+    participant D as Driver<br/>blk_mq_ops
+    S->>S: merge in the plug, or bio_merge()
+    alt Scheduler active
+        S->>S: limit_depth(), take a scheduler tag
+        S->>E: insert_requests()
+        S->>C: blk_mq_run_hw_queue(), here or in a worker
+        C->>E: dispatch_request(), while driver tags remain
+        E-->>C: the request that it chose
+        C->>D: queue_rq() with a driver tag
+    else none
+        S->>D: driver tag, then queue_rq() or queue_rqs(), directly
+    end
+    D-->>E: completed_request(), finish_request()

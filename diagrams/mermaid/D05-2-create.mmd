@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant V as lookup_open()
+    participant D as Dentry cache
+    participant E as ext4_create()
+    participant J as jbd2
+    Note over V: mnt_want_write()<br/>inode_lock(dir)
+    V->>D: d_lookup(), d_alloc_parallel()
+    V->>E: i_op->lookup(): is the name on disk?
+    E-->>V: negative dentry
+    V->>E: i_op->create(idmap, dir, dentry, mode)
+    E->>J: ext4_new_inode_start_handle()
+    Note over E: set i_op, i_fop, a_ops<br/>ext4_add_entry()
+    E->>D: d_instantiate_new(): the name is visible
+    E->>J: ext4_journal_stop()
+    E-->>V: 0
+    Note over V: inode_unlock(dir)<br/>mnt_drop_write()

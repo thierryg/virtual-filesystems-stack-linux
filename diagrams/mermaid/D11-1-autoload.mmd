@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant U as mount -t xfs
+    participant F as fs/filesystems.c
+    participant K as kernel/module
+    participant P as modprobe (root)
+    participant X as xfs.ko
+    U->>F: get_fs_type("xfs")
+    Note over F: not in the list
+    F->>K: request_module("fs-xfs")
+    K->>P: modprobe -q -- fs-xfs
+    Note over P: modules.alias:<br/>fs-xfs is xfs
+    P->>X: finit_module()
+    X->>F: register_filesystem(): new tail entry
+    P-->>K: exit status 0
+    K-->>F: 0
+    Note over F: second lookup,<br/>module reference
+    F-->>U: type found, or ENODEV

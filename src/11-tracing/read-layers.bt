@@ -1,0 +1,38 @@
+#!/usr/bin/env bpftrace
+/*
+ * read-layers.bt - time of read() at three layers, for one command name.
+ *
+ *   read-layers.bt COMM           stop with Ctrl-C, or run with -c 'command'
+ *
+ * Teaches: nested averages. vfs_read() includes filemap_read(), which includes the
+ * wait for the folio. The "hit" and "miss" keys depend on a call to page_cache_sync_ra.
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+kprobe:vfs_read /comm == str($1)/ { @v[tid] = nsecs; @m[tid] = 0; }
+kprobe:filemap_read /@v[tid]/ { @f[tid] = nsecs; }
+kprobe:page_cache_sync_ra /@v[tid]/ { @m[tid] = 1; }
+kretprobe:filemap_read /@f[tid]/
+{
+	if (@m[tid]) {
+		@average_ns["filemap_read", "miss"] = avg(nsecs - @f[tid]);
+	} else {
+		@average_ns["filemap_read", "hit"] = avg(nsecs - @f[tid]);
+	}
+	@seen[tid] = 1;
+	delete(@f, tid);
+}
+kretprobe:vfs_read /@v[tid]/
+{
+	if (@seen[tid] && @m[tid]) {
+		@average_ns["vfs_read", "miss"] = avg(nsecs - @v[tid]);
+		@calls["miss"] = count();
+	} else if (@seen[tid]) {
+		@average_ns["vfs_read", "hit"] = avg(nsecs - @v[tid]);
+		@calls["hit"] = count();
+	}
+	delete(@v, tid);
+	delete(@m, tid);
+	delete(@seen, tid);
+}
+END { clear(@v); clear(@m); clear(@f); clear(@seen); }

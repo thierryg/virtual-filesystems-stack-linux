@@ -1,0 +1,5 @@
+# The performance kernel: benchmarks only, no sanitizer and no lock checking
+CONFIG_LOCALVERSION="-perf"
+# CONFIG_KASAN is not set
+# CONFIG_PROVE_LOCKING is not set
+# CONFIG_DEBUG_VM is not set

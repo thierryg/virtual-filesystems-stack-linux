@@ -1,0 +1,31 @@
+digraph capstone {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=19, nodesep=0.3, ranksep=0.35, bgcolor="white", compound=true];
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=20, color="#4a6fa5", fontcolor="#1d2433", fillcolor="#eef3fb", margin="0.16,0.09"];
+  edge [color="#4a6fa5", fontname="DejaVu Sans", fontsize=16, fontcolor="#1d2433"];
+
+  app [label="gateway\n1 cycle every 50 ms\ndeadline 20 ms", fillcolor="#fff4e0"];
+  ovl [label="overlayfs\n/"];
+  nfs [label="NFSv4.2 client\n/srv/share"];
+
+  subgraph cluster_local {
+    label="Local storage"; style="rounded,dashed"; color="#4a6fa5"; fontcolor="#1d2433";
+    erofs [label="EROFS, read-only\nlower layer", fillcolor="#dff3e4"];
+    ext4  [label="ext4\nupper layer", fillcolor="#dff3e4"];
+    delay [label="dm-delay\nmodel of a slow eMMC", fillcolor="#fcf1f1"];
+    vda1  [label="vda1, system", fillcolor="#f6f2fb"];
+    vda2  [label="vda2, data", fillcolor="#f6f2fb"];
+  }
+  subgraph cluster_net {
+    label="Network namespace srv"; style="rounded,dashed"; color="#4a6fa5"; fontcolor="#1d2433";
+    nfsd [label="nfsd\n/srv/export", fillcolor="#dff3e4"];
+    nvme [label="ext4 on nvme0n1", fillcolor="#f6f2fb"];
+  }
+  app -> ovl  [label="log"];
+  app -> nfs  [label="settings"];
+  ovl -> erofs [label="image"];
+  ovl -> ext4  [label="changes"];
+  ext4 -> delay -> vda2;
+  erofs -> vda1;
+  nfs -> nfsd [label="veth, TCP", style=dashed];
+  nfsd -> nvme;
+}

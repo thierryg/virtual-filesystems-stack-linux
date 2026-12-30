@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" font-family="DejaVu Sans" fill="#1d2433">
+<rect x="12.0" y="25" width="158.1" height="45" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="14" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve">/dev/vda</text>
+<text x="168.1" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve"> </text>
+<rect x="185.4" y="25" width="119.6" height="45" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="187.4" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve">/mnt/b</text>
+<text x="303.0" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve"> </text>
+<rect x="320.2" y="25" width="81.1" height="45" rx="4" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="322.2" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve">ext4</text>
+<text x="399.3" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve"> </text>
+<rect x="416.5" y="25" width="42.5" height="45" rx="4" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="418.5" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve">ro</text>
+<rect x="455.1" y="25" width="312.2" height="45" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="457.1" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve">,nosuid,relatime</text>
+<rect x="763.3" y="25" width="196.6" height="45" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="765.3" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve">,commit=30</text>
+<text x="957.9" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve"> </text>
+<rect x="975.2" y="25" width="61.8" height="45" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="977.2" y="60" font-size="32" font-family="DejaVu Sans Mono" xml:space="preserve">0 0</text>
+<path d="M91.056,70 L91.056,105" fill="none" stroke="#4a6fa5" stroke-width="1.5"/>
+<path d="M91.1,105.0 L85.6,94.0 L96.6,94.0 z" fill="#4a6fa5"/>
+<rect x="10" y="105" width="205" height="115" rx="8" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="24" y="131" font-size="16" font-weight="bold" xml:space="preserve">1 Source</text>
+<text x="24" y="156" font-size="15" xml:space="preserve">mnt_devname: string</text>
+<text x="24" y="179" font-size="15" xml:space="preserve">given to mount(), or</text>
+<text x="24" y="202" font-size="15" xml:space="preserve">show_devname()</text>
+<path d="M245.168,70 L245.168,260" fill="none" stroke="#4a6fa5" stroke-width="1.5"/>
+<path d="M245.2,260.0 L239.7,249.0 L250.7,249.0 z" fill="#4a6fa5"/>
+<rect x="150" y="260" width="205" height="115" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="164" y="286" font-size="16" font-weight="bold" xml:space="preserve">2 Mount point</text>
+<text x="164" y="311" font-size="15" xml:space="preserve">seq_path_root():</text>
+<text x="164" y="334" font-size="15" xml:space="preserve">relative to the root</text>
+<text x="164" y="357" font-size="15" xml:space="preserve">of the process</text>
+<path d="M360.75200000000007,70 L360.75200000000007,105" fill="none" stroke="#4a6fa5" stroke-width="1.5"/>
+<path d="M360.8,105.0 L355.3,94.0 L366.3,94.0 z" fill="#4a6fa5"/>
+<rect x="272" y="105" width="154" height="95" rx="8" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="286" y="131" font-size="16" font-weight="bold" xml:space="preserve">3 Type</text>
+<text x="286" y="156" font-size="15" xml:space="preserve">show_type(): name</text>
+<text x="286" y="179" font-size="15" xml:space="preserve">or name.subtype</text>
+<path d="M437.80800000000005,70 L437.80800000000005,260" fill="none" stroke="#4a6fa5" stroke-width="1.5"/>
+<path d="M437.8,260.0 L432.3,249.0 L443.3,249.0 z" fill="#4a6fa5"/>
+<rect x="375" y="260" width="205" height="95" rx="8" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="389" y="286" font-size="16" font-weight="bold" xml:space="preserve">4a Read-only?</text>
+<text x="389" y="311" font-size="15" xml:space="preserve">mount OR superblock:</text>
+<text x="389" y="334" font-size="15" xml:space="preserve">__mnt_is_readonly()</text>
+<path d="M611.1840000000001,70 L611.1840000000001,105" fill="none" stroke="#4a6fa5" stroke-width="1.5"/>
+<path d="M611.2,105.0 L605.7,94.0 L616.7,94.0 z" fill="#4a6fa5"/>
+<rect x="480" y="105" width="260" height="115" rx="8" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="494" y="131" font-size="16" font-weight="bold" xml:space="preserve">4b Mount flags</text>
+<text x="494" y="156" font-size="15" xml:space="preserve">show_vfsmnt_opts(). Flags of</text>
+<text x="494" y="179" font-size="15" xml:space="preserve">the superblock, such as sync,</text>
+<text x="494" y="202" font-size="15" xml:space="preserve">are printed just before</text>
+<path d="M861.616,70 L861.616,260" fill="none" stroke="#4a6fa5" stroke-width="1.5"/>
+<path d="M861.6,260.0 L856.1,249.0 L867.1,249.0 z" fill="#4a6fa5"/>
+<rect x="740" y="260" width="240" height="95" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="754" y="286" font-size="16" font-weight="bold" xml:space="preserve">4c Driver options</text>
+<text x="754" y="311" font-size="15" xml:space="preserve">show_options() of ext4:</text>
+<text x="754" y="334" font-size="15" xml:space="preserve">non-default values only</text>
+<path d="M1006.096,70 L1006.096,105" fill="none" stroke="#4a6fa5" stroke-width="1.5"/>
+<path d="M1006.1,105.0 L1000.6,94.0 L1011.6,94.0 z" fill="#4a6fa5"/>
+<rect x="920" y="105" width="180" height="95" rx="8" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="934" y="131" font-size="16" font-weight="bold" xml:space="preserve">5, 6 Constants</text>
+<text x="934" y="156" font-size="15" xml:space="preserve">dump, fsck order:</text>
+<text x="934" y="179" font-size="15" xml:space="preserve">always 0 0</text>
+<text x="14" y="416" font-size="15" xml:space="preserve">Lab VM: the same superblock is also mounted read-write on /mnt/a. This line cannot show that; mountinfo can.</text>
+</svg>

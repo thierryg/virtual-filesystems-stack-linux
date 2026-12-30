@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 520" font-family="DejaVu Sans">
+<title>Operation tables and their providers</title>
+<rect width="1240" height="520" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">VFS object</text>
+<text x="300" y="26" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">pointer and table</text>
+<text x="640" y="26" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">what the filesystem writes itself</text>
+<text x="950" y="26" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">what it can take from a library</text>
+<rect x="20" y="44" width="200" height="72" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="120" y="74.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">struct</text>
+<text x="120" y="97" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">super_block</text>
+<rect x="300" y="44" width="260" height="72" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="430" y="75.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">-&gt;s_op</text>
+<text x="430" y="95" font-size="15" text-anchor="middle" fill="#1d2433">struct super_operations</text>
+<rect x="640" y="44" width="250" height="72" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="765" y="75.5" font-size="15" text-anchor="middle" fill="#1d2433">ext4_alloc_inode()</text>
+<text x="765" y="95" font-size="15" text-anchor="middle" fill="#1d2433">ext4_sync_fs()</text>
+<rect x="950" y="44" width="270" height="72" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1085" y="75.5" font-size="15" text-anchor="middle" fill="#1d2433">simple_statfs()</text>
+<text x="1085" y="95" font-size="15" text-anchor="middle" fill="#1d2433">inode_just_drop()</text>
+<polyline points="220,80 298,80" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="298.0,80.0 288.0,75.5 288.0,84.5" fill="#4a6fa5"/>
+<polyline points="560,80 638,80" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="638.0,80.0 628.0,75.5 628.0,84.5" fill="#4a6fa5"/>
+<text x="920" y="86" font-size="15" text-anchor="middle" fill="#1d2433" font-style="italic">or</text>
+<rect x="20" y="138" width="200" height="72" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="120" y="168.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">struct</text>
+<text x="120" y="191" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">inode</text>
+<rect x="300" y="138" width="260" height="72" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="430" y="169.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">-&gt;i_op</text>
+<text x="430" y="189" font-size="15" text-anchor="middle" fill="#1d2433">struct inode_operations</text>
+<rect x="640" y="138" width="250" height="72" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="765" y="169.5" font-size="15" text-anchor="middle" fill="#1d2433">ext4_lookup()</text>
+<text x="765" y="189" font-size="15" text-anchor="middle" fill="#1d2433">ext4_create()</text>
+<rect x="950" y="138" width="270" height="72" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1085" y="169.5" font-size="15" text-anchor="middle" fill="#1d2433">simple_lookup()</text>
+<text x="1085" y="189" font-size="15" text-anchor="middle" fill="#1d2433">generic_permission()</text>
+<polyline points="220,174 298,174" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="298.0,174.0 288.0,169.5 288.0,178.5" fill="#4a6fa5"/>
+<polyline points="560,174 638,174" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="638.0,174.0 628.0,169.5 628.0,178.5" fill="#4a6fa5"/>
+<text x="920" y="180" font-size="15" text-anchor="middle" fill="#1d2433" font-style="italic">or</text>
+<rect x="20" y="232" width="200" height="72" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="120" y="262.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">struct</text>
+<text x="120" y="285" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">file</text>
+<rect x="300" y="232" width="260" height="72" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="430" y="263.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">-&gt;f_op</text>
+<text x="430" y="283" font-size="15" text-anchor="middle" fill="#1d2433">struct file_operations</text>
+<rect x="640" y="232" width="250" height="72" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="765" y="263.5" font-size="15" text-anchor="middle" fill="#1d2433">ext4_file_write_iter()</text>
+<text x="765" y="283" font-size="15" text-anchor="middle" fill="#1d2433">ext4_sync_file()</text>
+<rect x="950" y="232" width="270" height="72" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1085" y="263.5" font-size="15" text-anchor="middle" fill="#1d2433">generic_file_llseek()</text>
+<text x="1085" y="283" font-size="15" text-anchor="middle" fill="#1d2433">generic_file_read_iter()</text>
+<polyline points="220,268 298,268" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="298.0,268.0 288.0,263.5 288.0,272.5" fill="#4a6fa5"/>
+<polyline points="560,268 638,268" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="638.0,268.0 628.0,263.5 628.0,272.5" fill="#4a6fa5"/>
+<text x="920" y="274" font-size="15" text-anchor="middle" fill="#1d2433" font-style="italic">or</text>
+<rect x="20" y="326" width="200" height="72" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="120" y="356.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">struct</text>
+<text x="120" y="379" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">address_space</text>
+<rect x="300" y="326" width="260" height="72" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="430" y="357.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">-&gt;a_ops</text>
+<text x="430" y="377" font-size="15" text-anchor="middle" fill="#1d2433">struct address_space_ops</text>
+<rect x="640" y="326" width="250" height="72" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="765" y="357.5" font-size="15" text-anchor="middle" fill="#1d2433">ext4_read_folio()</text>
+<text x="765" y="377" font-size="15" text-anchor="middle" fill="#1d2433">ext4_writepages()</text>
+<rect x="950" y="326" width="270" height="72" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1085" y="357.5" font-size="15" text-anchor="middle" fill="#1d2433">block_dirty_folio()</text>
+<text x="1085" y="377" font-size="15" text-anchor="middle" fill="#1d2433">iomap_dirty_folio()</text>
+<polyline points="220,362 298,362" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="298.0,362.0 288.0,357.5 288.0,366.5" fill="#4a6fa5"/>
+<polyline points="560,362 638,362" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="638.0,362.0 628.0,357.5 628.0,366.5" fill="#4a6fa5"/>
+<text x="920" y="368" font-size="15" text-anchor="middle" fill="#1d2433" font-style="italic">or</text>
+<rect x="20" y="420" width="200" height="72" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="120" y="450.9" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">struct</text>
+<text x="120" y="473" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">dentry</text>
+<rect x="300" y="420" width="260" height="72" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="430" y="451.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">-&gt;d_op</text>
+<text x="430" y="471" font-size="15" text-anchor="middle" fill="#1d2433">struct dentry_operations</text>
+<rect x="640" y="420" width="250" height="72" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="765" y="451.5" font-size="15" text-anchor="middle" fill="#1d2433">none in most disk</text>
+<text x="765" y="471" font-size="15" text-anchor="middle" fill="#1d2433">filesystems</text>
+<rect x="950" y="420" width="270" height="72" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1085" y="451.5" font-size="15" text-anchor="middle" fill="#1d2433">generic_ci_d_hash()</text>
+<text x="1085" y="471" font-size="15" text-anchor="middle" fill="#1d2433">always_delete_dentry()</text>
+<polyline points="220,456 298,456" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="298.0,456.0 288.0,451.5 288.0,460.5" fill="#4a6fa5"/>
+<polyline points="560,456 638,456" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="638.0,456.0 628.0,451.5 628.0,460.5" fill="#4a6fa5"/>
+<text x="920" y="462" font-size="15" text-anchor="middle" fill="#1d2433" font-style="italic">or</text>
+</svg>

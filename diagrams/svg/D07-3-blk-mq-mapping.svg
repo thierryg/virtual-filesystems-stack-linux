@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 520" font-family="DejaVu Sans">
+<title>blk-mq queue mapping</title>
+<rect width="1240" height="520" fill="#ffffff"/>
+<text x="20" y="60" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">CPUs</text>
+<rect x="130" y="36" width="118" height="38" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="189" y="60.6" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">CPU 0</text>
+<rect x="264" y="36" width="118" height="38" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="323" y="60.6" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">CPU 1</text>
+<rect x="398" y="36" width="118" height="38" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="457" y="60.6" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">CPU 2</text>
+<rect x="532" y="36" width="118" height="38" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="591" y="60.6" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">CPU 3</text>
+<rect x="666" y="36" width="118" height="38" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="725" y="60.6" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">CPU 4</text>
+<rect x="800" y="36" width="118" height="38" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="859" y="60.6" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">CPU 5</text>
+<rect x="934" y="36" width="118" height="38" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="993" y="60.6" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">CPU 6</text>
+<rect x="1068" y="36" width="118" height="38" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1127" y="60.6" font-size="16" text-anchor="middle" fill="#1d2433" font-weight="bold">CPU 7</text>
+<text x="20" y="136" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">software</text>
+<text x="20" y="156" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">queues</text>
+<rect x="130" y="116" width="118" height="48" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="189" y="135.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_ctx</text>
+<text x="189" y="155" font-size="15" text-anchor="middle" fill="#1d2433">per CPU</text>
+<polyline points="189,74 189,114" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="189.0,114.0 193.5,104.0 184.5,104.0" fill="#4a6fa5"/>
+<rect x="264" y="116" width="118" height="48" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="323" y="135.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_ctx</text>
+<text x="323" y="155" font-size="15" text-anchor="middle" fill="#1d2433">per CPU</text>
+<polyline points="323,74 323,114" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="323.0,114.0 327.5,104.0 318.5,104.0" fill="#4a6fa5"/>
+<rect x="398" y="116" width="118" height="48" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="457" y="135.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_ctx</text>
+<text x="457" y="155" font-size="15" text-anchor="middle" fill="#1d2433">per CPU</text>
+<polyline points="457,74 457,114" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="457.0,114.0 461.5,104.0 452.5,104.0" fill="#4a6fa5"/>
+<rect x="532" y="116" width="118" height="48" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="591" y="135.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_ctx</text>
+<text x="591" y="155" font-size="15" text-anchor="middle" fill="#1d2433">per CPU</text>
+<polyline points="591,74 591,114" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="591.0,114.0 595.5,104.0 586.5,104.0" fill="#4a6fa5"/>
+<rect x="666" y="116" width="118" height="48" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="725" y="135.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_ctx</text>
+<text x="725" y="155" font-size="15" text-anchor="middle" fill="#1d2433">per CPU</text>
+<polyline points="725,74 725,114" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="725.0,114.0 729.5,104.0 720.5,104.0" fill="#4a6fa5"/>
+<rect x="800" y="116" width="118" height="48" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="859" y="135.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_ctx</text>
+<text x="859" y="155" font-size="15" text-anchor="middle" fill="#1d2433">per CPU</text>
+<polyline points="859,74 859,114" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="859.0,114.0 863.5,104.0 854.5,104.0" fill="#4a6fa5"/>
+<rect x="934" y="116" width="118" height="48" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="993" y="135.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_ctx</text>
+<text x="993" y="155" font-size="15" text-anchor="middle" fill="#1d2433">per CPU</text>
+<polyline points="993,74 993,114" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="993.0,114.0 997.5,104.0 988.5,104.0" fill="#4a6fa5"/>
+<rect x="1068" y="116" width="118" height="48" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1127" y="135.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_ctx</text>
+<text x="1127" y="155" font-size="15" text-anchor="middle" fill="#1d2433">per CPU</text>
+<polyline points="1127,74 1127,114" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="1127.0,114.0 1131.5,104.0 1122.5,104.0" fill="#4a6fa5"/>
+<text x="20" y="224" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">mq_map[cpu]</text>
+<polyline points="189,164 256,250" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="256.0,250.0 253.4,239.3 246.3,244.8" fill="#4a6fa5"/>
+<polyline points="323,164 256,250" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="256.0,250.0 265.7,244.8 258.6,239.3" fill="#4a6fa5"/>
+<polyline points="457,164 524,250" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="524.0,250.0 521.4,239.3 514.3,244.8" fill="#4a6fa5"/>
+<polyline points="591,164 524,250" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="524.0,250.0 533.7,244.8 526.6,239.3" fill="#4a6fa5"/>
+<polyline points="725,164 792,250" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="792.0,250.0 789.4,239.3 782.3,244.8" fill="#4a6fa5"/>
+<polyline points="859,164 792,250" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="792.0,250.0 801.7,244.8 794.6,239.3" fill="#4a6fa5"/>
+<polyline points="993,164 1060,250" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="1060.0,250.0 1057.4,239.3 1050.3,244.8" fill="#4a6fa5"/>
+<polyline points="1127,164 1060,250" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="1060.0,250.0 1069.7,244.8 1062.6,239.3" fill="#4a6fa5"/>
+<text x="20" y="274" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">hardware</text>
+<text x="20" y="294" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">queues</text>
+<rect x="130" y="252" width="252" height="48" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="256" y="271.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_hw_ctx 0</text>
+<text x="256" y="291" font-size="15" text-anchor="middle" fill="#1d2433">hctx-&gt;dispatch, hctx-&gt;tags</text>
+<rect x="130" y="322" width="252" height="40" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="256" y="347.25" font-size="15" text-anchor="middle" fill="#1d2433">tags 0 ... queue_depth - 1</text>
+<polyline points="256,362 256,396" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="256.0,396.0 260.5,386.0 251.5,386.0" fill="#4a6fa5"/>
+<rect x="130" y="398" width="252" height="44" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="256" y="425.25" font-size="15" text-anchor="middle" fill="#1d2433">device submission queue</text>
+<polyline points="256,300 256,321" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<rect x="398" y="252" width="252" height="48" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="524" y="271.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_hw_ctx 1</text>
+<text x="524" y="291" font-size="15" text-anchor="middle" fill="#1d2433">hctx-&gt;dispatch, hctx-&gt;tags</text>
+<rect x="398" y="322" width="252" height="40" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="524" y="347.25" font-size="15" text-anchor="middle" fill="#1d2433">tags 0 ... queue_depth - 1</text>
+<polyline points="524,362 524,396" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="524.0,396.0 528.5,386.0 519.5,386.0" fill="#4a6fa5"/>
+<rect x="398" y="398" width="252" height="44" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="524" y="425.25" font-size="15" text-anchor="middle" fill="#1d2433">device submission queue</text>
+<polyline points="524,300 524,321" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<rect x="666" y="252" width="252" height="48" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="792" y="271.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_hw_ctx 2</text>
+<text x="792" y="291" font-size="15" text-anchor="middle" fill="#1d2433">hctx-&gt;dispatch, hctx-&gt;tags</text>
+<rect x="666" y="322" width="252" height="40" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="792" y="347.25" font-size="15" text-anchor="middle" fill="#1d2433">tags 0 ... queue_depth - 1</text>
+<polyline points="792,362 792,396" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="792.0,396.0 796.5,386.0 787.5,386.0" fill="#4a6fa5"/>
+<rect x="666" y="398" width="252" height="44" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="792" y="425.25" font-size="15" text-anchor="middle" fill="#1d2433">device submission queue</text>
+<polyline points="792,300 792,321" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<rect x="934" y="252" width="252" height="48" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1060" y="271.5" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk_mq_hw_ctx 3</text>
+<text x="1060" y="291" font-size="15" text-anchor="middle" fill="#1d2433">hctx-&gt;dispatch, hctx-&gt;tags</text>
+<rect x="934" y="322" width="252" height="40" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1060" y="347.25" font-size="15" text-anchor="middle" fill="#1d2433">tags 0 ... queue_depth - 1</text>
+<polyline points="1060,362 1060,396" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="1060.0,396.0 1064.5,386.0 1055.5,386.0" fill="#4a6fa5"/>
+<rect x="934" y="398" width="252" height="44" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1060" y="425.25" font-size="15" text-anchor="middle" fill="#1d2433">device submission queue</text>
+<polyline points="1060,300 1060,321" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<text x="20" y="346" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">tags</text>
+<text x="20" y="424" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">device</text>
+<text x="130" y="474" font-size="16" text-anchor="start" fill="#1d2433">Example: 8 CPUs, nr_hw_queues = 4. blk_mq_map_queues() groups the CPUs; a driver can replace it with -&gt;map_queues().</text>
+<text x="130" y="500" font-size="16" text-anchor="start" fill="#1d2433">With an I/O scheduler, requests wait in the scheduler instead of the software queues, and sched_tags number them.</text>
+</svg>

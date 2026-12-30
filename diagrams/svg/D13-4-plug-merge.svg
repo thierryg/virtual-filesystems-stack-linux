@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490">
+<rect width="1200" height="490" fill="#ffffff"/>
+<text x="20" y="28" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">nomerges = 0: the task plug collects 4 KiB bios and merges neighbors</text>
+<rect x="20" y="45" width="56" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="48.0" y="72.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">0</text>
+<rect x="82" y="45" width="56" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="110.0" y="72.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">8</text>
+<rect x="144" y="45" width="56" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="172.0" y="72.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">16</text>
+<rect x="206" y="45" width="56" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="234.0" y="72.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">24</text>
+<rect x="268" y="45" width="56" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="296.0" y="72.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">32</text>
+<rect x="330" y="45" width="56" height="44" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="358.0" y="72.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">40</text>
+<rect x="392" y="45" width="56" height="44" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="420.0" y="72.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">48</text>
+<rect x="454" y="45" width="56" height="44" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="482.0" y="72.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">56</text>
+<text x="20" y="112" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">8 bios, sectors 0 to 56, submitted between blk_start_plug() and blk_finish_plug()</text>
+<polyline points="520,67 600,67" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<polygon points="600,67 590.3,72.2 590.3,61.8" fill="#4a6fa5"/>
+<rect x="605" y="40" width="300" height="56" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="755" y="74" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">1 request, 64 sectors</text>
+<polyline points="910,67 985,67" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<polygon points="985,67 975.3,72.2 975.3,61.8" fill="#4a6fa5"/>
+<rect x="990" y="40" width="190" height="56" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1085.0" y="63.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">Driver</text>
+<text x="1085.0" y="83.0" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">1 command</text>
+<text x="20" y="170" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">nomerges = 2: the same bios, one request each</text>
+<rect x="20" y="187" width="56" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="48.0" y="214.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">0</text>
+<rect x="82" y="187" width="56" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="110.0" y="214.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">8</text>
+<rect x="144" y="187" width="56" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="172.0" y="214.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">16</text>
+<rect x="206" y="187" width="56" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="234.0" y="214.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">24</text>
+<rect x="268" y="187" width="56" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="296.0" y="214.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">32</text>
+<rect x="330" y="187" width="56" height="44" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="358.0" y="214.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">40</text>
+<rect x="392" y="187" width="56" height="44" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="420.0" y="214.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">48</text>
+<rect x="454" y="187" width="56" height="44" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="482.0" y="214.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">56</text>
+<polyline points="520,209 600,209" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<polygon points="600,209 590.3,214.2 590.3,203.8" fill="#4a6fa5"/>
+<rect x="605" y="187" width="34" height="44" rx="3" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="643" y="187" width="34" height="44" rx="3" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="681" y="187" width="34" height="44" rx="3" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="719" y="187" width="34" height="44" rx="3" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="757" y="187" width="34" height="44" rx="3" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="795" y="187" width="34" height="44" rx="3" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="833" y="187" width="34" height="44" rx="3" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<rect x="871" y="187" width="34" height="44" rx="3" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<polyline points="910,209 985,209" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<polygon points="985,209 975.3,214.2 975.3,203.8" fill="#4a6fa5"/>
+<rect x="990" y="181" width="190" height="56" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1085.0" y="204.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">Driver</text>
+<text x="1085.0" y="224.0" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">8 commands</text>
+<rect x="20" y="265" width="1160" height="205" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="40" y="292" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">Where a bio can join a request, in order</text>
+<rect x="40" y="308" width="265" height="92" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="172.5" y="339.8" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">1  Plug of the task</text>
+<text x="172.5" y="359.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">blk_attempt_plug_merge()</text>
+<text x="172.5" y="378.8" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">no lock: private to the task</text>
+<rect x="325" y="308" width="265" height="92" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="457.5" y="339.8" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">2  Software queue</text>
+<text x="457.5" y="359.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">none: last 8 requests</text>
+<text x="457.5" y="378.8" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">of this CPU</text>
+<rect x="610" y="308" width="265" height="92" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="742.5" y="339.8" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">2  Scheduler</text>
+<text x="742.5" y="359.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">back: hash of end sectors</text>
+<text x="742.5" y="378.8" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">front: sorted tree</text>
+<rect x="895" y="308" width="265" height="92" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1027.5" y="339.8" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">3  Insertion</text>
+<text x="1027.5" y="359.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">elv_merge() can join</text>
+<text x="1027.5" y="378.8" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">two whole requests</text>
+<text x="40" y="428" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">The plug is flushed at blk_finish_plug(), when the task sleeps, at 32 requests (64 with several queues),</text>
+<text x="40" y="452" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">or after a request of 128 KiB. Merging stops at max_sectors_kb and at the segment limits.</text>
+</svg>

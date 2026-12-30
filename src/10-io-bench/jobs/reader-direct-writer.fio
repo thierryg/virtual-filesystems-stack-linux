@@ -1,0 +1,16 @@
+; One synchronous reader against a deep queue of direct writes. DESTROYS DATA.
+; The reader is what a user waits for. Its latency is the result; the writer is the load.
+[global]
+include common.fio
+
+[reader]
+rw=randread
+bs=4k
+ioengine=psync
+
+[writer]
+new_group
+offset=${SPAN}
+rw=write
+bs=128k
+iodepth=${IODEPTH}

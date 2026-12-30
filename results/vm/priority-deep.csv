@@ -1,0 +1,13 @@
+part,case,job,scheduler,iodepth,rw,iops,spread_pct,mib_s,p50_us,p95_us,p99_us,p999_us,max_us,cpu_us_per_io,req_kib,merged_pct,runs
+priority-deep,bfq_be-idle_nr_requests-64,high,bfq,16,read,1967.78,1.8,7.69,8093.7,12255.23,14221.31,16318.46,18449.19,7.48,4.0,0.0,3
+priority-deep,bfq_be-idle_nr_requests-64,low,bfq,16,read,33.74,50.96,0.14,6062.08,4395630.59,9999220.74,9999220.74,10035761.27,7.48,4.0,0.0,3
+priority-deep,kyber_be-idle_nr_requests-64,high,kyber,16,read,862.12,27.6,3.37,16711.68,24510.46,25034.75,28180.48,29507.81,6.57,4.0,0.01,3
+priority-deep,kyber_be-idle_nr_requests-64,low,kyber,16,read,1109.84,23.69,4.34,12124.16,24248.32,24510.46,26345.47,28576.47,6.57,4.0,0.01,3
+priority-deep,mq-deadline_be-idle_nr_requests-64,high,mq-deadline,16,read,1952.59,1.21,7.63,8093.7,14221.31,20316.16,26869.76,33473.78,6.24,4.0,0.0,3
+priority-deep,mq-deadline_be-idle_nr_requests-64,low,mq-deadline,16,read,1968.4,0.75,7.7,8028.16,14090.24,20316.16,36438.02,10018823.67,6.24,4.0,0.0,3
+priority-deep,bfq_be0-be7_nr_requests-64,high,bfq,16,read,1835.66,1.96,7.18,8224.77,14483.46,20840.45,26869.76,32621.03,10.76,4.0,0.01,3
+priority-deep,bfq_be0-be7_nr_requests-64,low,bfq,16,read,99.4,8.01,0.4,127401.98,784334.85,1736441.86,3036676.1,3044369.82,10.76,4.0,0.01,3
+priority-deep,mq-deadline_be0-be7_nr_requests-64,high,mq-deadline,16,read,874.61,1.81,3.42,18219.01,36438.02,64225.28,84410.37,101902.91,6.07,4.0,0.01,3
+priority-deep,mq-deadline_be0-be7_nr_requests-64,low,mq-deadline,16,read,1094.35,1.22,4.28,16056.32,23986.18,26083.33,28180.48,30555.31,6.07,4.0,0.01,3
+priority-deep,kyber_be0-be7_nr_requests-64,high,kyber,16,read,1089.13,18.68,4.26,12255.23,24248.32,24510.46,26083.33,28249.54,6.07,4.0,0.01,3
+priority-deep,kyber_be0-be7_nr_requests-64,low,kyber,16,read,882.79,23.1,3.46,16187.39,24510.46,24510.46,26607.62,30168.26,6.07,4.0,0.01,3

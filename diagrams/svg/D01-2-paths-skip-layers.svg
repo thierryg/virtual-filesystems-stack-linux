@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 460" width="1300" height="460">
+<rect width="1300" height="460" fill="#ffffff"/>
+<text x="221.0" y="22" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Buffered</text>
+<text x="221.0" y="42" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">ext4, XFS</text>
+<text x="363.0" y="22" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Direct I/O</text>
+<text x="363.0" y="42" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">O_DIRECT</text>
+<text x="505.0" y="22" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">DAX</text>
+<text x="505.0" y="42" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">persistent memory</text>
+<text x="647.0" y="22" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Network</text>
+<text x="647.0" y="42" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">NFS, SMB</text>
+<text x="789.0" y="22" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Raw flash</text>
+<text x="789.0" y="42" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">UBIFS, JFFS2</text>
+<text x="931.0" y="22" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Pseudo</text>
+<text x="931.0" y="42" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">proc, sysfs</text>
+<text x="1073.0" y="22" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">tmpfs</text>
+<text x="1215.0" y="22" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Raw block</text>
+<text x="1215.0" y="42" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">/dev/nvme0n1</text>
+<text x="10" y="99" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">System call</text>
+<line x1="150" y1="63" x2="1290" y2="63" stroke="#c8d2e0" stroke-width="1"/>
+<text x="10" y="155" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">VFS</text>
+<line x1="150" y1="119" x2="1290" y2="119" stroke="#c8d2e0" stroke-width="1"/>
+<text x="10" y="211" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Filesystem</text>
+<line x1="150" y1="175" x2="1290" y2="175" stroke="#c8d2e0" stroke-width="1"/>
+<text x="10" y="267" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Page cache</text>
+<line x1="150" y1="231" x2="1290" y2="231" stroke="#c8d2e0" stroke-width="1"/>
+<text x="10" y="323" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Block layer</text>
+<line x1="150" y1="287" x2="1290" y2="287" stroke="#c8d2e0" stroke-width="1"/>
+<text x="10" y="379" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Driver</text>
+<line x1="150" y1="343" x2="1290" y2="343" stroke="#c8d2e0" stroke-width="1"/>
+<text x="10" y="435" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1f3f6e" font-weight="bold">Device</text>
+<line x1="150" y1="399" x2="1290" y2="399" stroke="#c8d2e0" stroke-width="1"/>
+<line x1="221.0" y1="70" x2="221.0" y2="426" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="160.0" y="70" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="221.0" y="96.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="160.0" y="126" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="221.0" y="152.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="160.0" y="182" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="221.0" y="208.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">iomap, bh</text>
+<rect x="160.0" y="238" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="221.0" y="264.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">folios</text>
+<rect x="160.0" y="294" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="221.0" y="320.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="160.0" y="350" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="221.0" y="376.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="160.0" y="406" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="221.0" y="432.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<line x1="363.0" y1="70" x2="363.0" y2="426" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="302.0" y="70" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="363.0" y="96.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="302.0" y="126" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="363.0" y="152.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="302.0" y="182" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="363.0" y="208.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">iomap</text>
+<rect x="302.0" y="243" width="122" height="32" rx="4" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="363.0" y="264" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">bypassed</text>
+<rect x="302.0" y="294" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="363.0" y="320.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="302.0" y="350" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="363.0" y="376.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="302.0" y="406" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="363.0" y="432.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<line x1="505.0" y1="70" x2="505.0" y2="426" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="444.0" y="70" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="505.0" y="96.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="444.0" y="126" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="505.0" y="152.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="444.0" y="182" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="505.0" y="208.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="444.0" y="243" width="122" height="32" rx="4" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="505.0" y="264" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">bypassed</text>
+<rect x="444.0" y="299" width="122" height="32" rx="4" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="505.0" y="320" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">bypassed</text>
+<rect x="444.0" y="355" width="122" height="32" rx="4" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="505.0" y="376" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">bypassed</text>
+<rect x="444.0" y="406" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="505.0" y="432.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">CPU load/store</text>
+<line x1="647.0" y1="70" x2="647.0" y2="426" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="586.0" y="70" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="647.0" y="96.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="586.0" y="126" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="647.0" y="152.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="586.0" y="182" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="647.0" y="208.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="586.0" y="238" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="647.0" y="264.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="586.0" y="299" width="122" height="32" rx="4" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="647.0" y="320" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">bypassed</text>
+<rect x="586.0" y="350" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="647.0" y="376.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">sockets, NIC</text>
+<rect x="586.0" y="406" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="647.0" y="432.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">server</text>
+<line x1="789.0" y1="70" x2="789.0" y2="426" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="728.0" y="70" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="789.0" y="96.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="728.0" y="126" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="789.0" y="152.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="728.0" y="182" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="789.0" y="208.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="728.0" y="238" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="789.0" y="264.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="728.0" y="299" width="122" height="32" rx="4" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="789.0" y="320" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">bypassed</text>
+<rect x="728.0" y="350" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="789.0" y="376.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">UBI, MTD</text>
+<rect x="728.0" y="406" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="789.0" y="432.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">NAND, NOR</text>
+<line x1="931.0" y1="70" x2="931.0" y2="202" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="870.0" y="70" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="931.0" y="96.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="870.0" y="126" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="931.0" y="152.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="870.0" y="182" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="931.0" y="208.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">seq_file</text>
+<text x="931.0" y="264" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#66728a">none</text>
+<line x1="1073.0" y1="70" x2="1073.0" y2="258" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="1012.0" y="70" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1073.0" y="96.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="1012.0" y="126" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1073.0" y="152.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="1012.0" y="182" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1073.0" y="208.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">shmem</text>
+<rect x="1012.0" y="238" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1073.0" y="264.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">the only copy</text>
+<line x1="1215.0" y1="70" x2="1215.0" y2="426" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="1154.0" y="70" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1215.0" y="96.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="1154.0" y="126" width="122" height="42" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1215.0" y="152.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="1154.0" y="182" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1215.0" y="208.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">bdev inode</text>
+<rect x="1154.0" y="238" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1215.0" y="264.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">of the bdev</text>
+<rect x="1154.0" y="294" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1215.0" y="320.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="1154.0" y="350" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1215.0" y="376.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+<rect x="1154.0" y="406" width="122" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1215.0" y="432.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">yes</text>
+</svg>

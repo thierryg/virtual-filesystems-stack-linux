@@ -1,0 +1,8 @@
+; 128 KiB sequential reads: throughput.
+[global]
+include common.fio
+
+[seqread]
+rw=read
+bs=128k
+iodepth=${IODEPTH}

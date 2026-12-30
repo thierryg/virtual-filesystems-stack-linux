@@ -1,0 +1,48 @@
+classDiagram
+  direction LR
+  class super_block {
+    VFS
+    s_op
+    s_fs_info
+    s_root
+  }
+  class tinyfs_sb_info {
+    tinyfs, one per mount
+    s_layout
+    s_alloc_lock
+    s_free_blocks, s_free_inodes
+  }
+  class buffer_head {
+    buffer cache, pinned
+    super block
+    inode bitmap
+    block bitmap
+  }
+  class tinyfs_inode_info {
+    tinyfs, slab object
+    i_map_sem
+    i_count
+    i_extent[16]
+  }
+  class inode {
+    VFS, embedded
+    i_op, i_fop
+    i_nlink, i_size
+    i_rwsem
+  }
+  class address_space {
+    page cache
+    a_ops
+    folios
+  }
+  class dentry {
+    VFS
+    name
+    d_inode
+  }
+  super_block "1" --> "1" tinyfs_sb_info : s_fs_info
+  tinyfs_sb_info "1" --> "*" buffer_head : s_sbh, s_inode_map, s_block_map
+  tinyfs_inode_info "1" *-- "1" inode : vfs_inode
+  inode "1" *-- "1" address_space : i_data
+  inode "*" --> "1" super_block : i_sb
+  dentry "*" --> "0..1" inode : d_inode

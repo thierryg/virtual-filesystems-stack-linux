@@ -1,0 +1,8 @@
+part,case,job,scheduler,iodepth,rw,iops,spread_pct,mib_s,p50_us,p95_us,p99_us,p999_us,max_us,cpu_us_per_io,req_kib,merged_pct,runs
+engines,none_uring-qd1,engine,none,1,read,18742.85,0.34,73.21,52.48,53.5,56.06,65.28,1267.58,2.67,4.0,0.0,3
+engines,none_direct-pread,engine,none,1,read,18780.24,0.23,73.36,52.48,54.02,56.58,71.17,1291.62,2.31,4.0,0.0,3
+engines,none_buffered-warm,engine,none,1,read,1432403.32,2.73,5595.33,0.54,0.74,0.85,5.09,1208.01,0,0,0,3
+engines,none_buffered-cold,engine,none,1,read,42418.12,0.96,165.7,0.87,54.02,57.09,69.12,1252.29,4.78,4.0,0.0,3
+engines,none_uring-qd32-fixed,engine,none,32,read,399410.32,2.02,1560.22,79.36,84.48,90.62,122.37,1306.44,1.13,4.0,0.0,3
+engines,none_uring-qd32,engine,none,32,read,385494.5,0.54,1505.86,82.43,87.55,93.7,175.1,1315.2,0.97,4.0,0.0,3
+engines,none_uring-qd32-sqpoll,engine,none,32,read,497367.73,18.28,1942.87,59.65,87.55,89.6,103.94,1285.07,4.13,4.0,0.0,3

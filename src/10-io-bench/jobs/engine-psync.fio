@@ -1,0 +1,10 @@
+; One 4 KiB random reader with pread(): direct, or through the page cache.
+[global]
+include common.fio
+
+[engine]
+rw=randread
+bs=4k
+ioengine=psync
+direct=${DIRECT}
+invalidate=${INVALIDATE}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490">
+<rect width="1200" height="490" fill="#ffffff"/>
+<text x="20" y="24" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">Layer</text>
+<text x="260" y="24" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">Observation point</text>
+<text x="760" y="24" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">What it shows</text>
+<rect x="20" y="36" width="220" height="46" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="130.0" y="64.6" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Application</text>
+<rect x="255" y="36" width="485" height="46" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="268" y="64" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">strace -T, /proc/PID/io</text>
+<text x="760" y="64" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">time in system calls, bytes asked</text>
+<rect x="20" y="94" width="220" height="46" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="130.0" y="122.6" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">VFS, page cache</text>
+<rect x="255" y="94" width="485" height="46" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="268" y="122" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">tracepoints filemap, readahead, writeback; vfsstat</text>
+<text x="760" y="122" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">hits, misses, readahead size, dirty throttling</text>
+<rect x="20" y="152" width="220" height="46" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="130.0" y="180.6" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Filesystem</text>
+<rect x="255" y="152" width="485" height="46" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="268" y="180" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">tracepoints ext4, xfs, jbd2; ext4slower</text>
+<text x="760" y="180" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">slow operations, commits, allocation</text>
+<rect x="20" y="210" width="220" height="46" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="130.0" y="238.6" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Block layer</text>
+<rect x="255" y="210" width="485" height="46" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="268" y="238" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">block_bio_queue, block_rq_insert</text>
+<text x="760" y="238" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">merges, limits, waiting for a tag</text>
+<rect x="20" y="268" width="220" height="46" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="130.0" y="296.6" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Scheduler</text>
+<rect x="255" y="268" width="485" height="46" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="268" y="296" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">debugfs sched/, block_rq_insert to issue</text>
+<text x="760" y="296" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">time in the queue</text>
+<rect x="20" y="326" width="220" height="46" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="130.0" y="354.6" font-family="DejaVu Sans" font-size="16" text-anchor="middle" fill="#1d2433">Driver, device</text>
+<rect x="255" y="326" width="485" height="46" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="268" y="354" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">block_rq_issue to block_rq_complete; nvme events</text>
+<text x="760" y="354" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">time in the device</text>
+<rect x="20" y="396" width="1160" height="84" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="35" y="420" font-family="DejaVu Sans" font-size="16" text-anchor="start" fill="#1d2433" font-weight="bold">Counters for the whole path, always on</text>
+<text x="35" y="443" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">/proc/pressure/io</text>
+<text x="35" y="465" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">who waits</text>
+<text x="325" y="443" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">/proc/diskstats, iostat</text>
+<text x="325" y="465" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">each device</text>
+<text x="615" y="443" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">/proc/vmstat</text>
+<text x="615" y="465" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">memory, writeback</text>
+<text x="905" y="443" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">io.stat, io.pressure</text>
+<text x="905" y="465" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1d2433">each cgroup</text>
+</svg>

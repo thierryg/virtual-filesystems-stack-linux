@@ -1,0 +1,9 @@
+part,case,job,scheduler,iodepth,rw,iops,spread_pct,mib_s,p50_us,p95_us,p99_us,p999_us,max_us,cpu_us_per_io,req_kib,merged_pct,runs
+reader-buffered-writer,mq-deadline_reader-buffered-writer,reader,mq-deadline,1,read,417.51,5.64,1.63,2072.58,4046.85,4145.15,4358.14,5369.83,12.27,101.42,96.06,3
+reader-buffered-writer,mq-deadline_reader-buffered-writer,writer,mq-deadline,1,write,1517.7,2.83,189.71,20.86,7503.87,7897.09,8847.36,9883.03,12.27,101.42,96.06,3
+reader-buffered-writer,kyber_reader-buffered-writer,reader,kyber,1,read,450.67,1.44,1.76,2072.58,3981.31,4145.15,4292.61,4938.29,17.04,90.95,95.6,3
+reader-buffered-writer,kyber_reader-buffered-writer,writer,kyber,1,write,939.27,7.14,117.41,36.61,7897.09,8847.36,9895.94,13962.02,17.04,90.95,95.6,3
+reader-buffered-writer,bfq_reader-buffered-writer,reader,bfq,1,read,485.27,1.2,1.9,2056.19,2146.3,2211.84,2834.43,3100.67,14.01,83.53,95.21,3
+reader-buffered-writer,bfq_reader-buffered-writer,writer,bfq,1,write,944.62,1.45,118.08,37.63,7962.62,8847.36,9895.94,12290.29,14.01,83.53,95.21,3
+reader-buffered-writer,none_reader-buffered-writer,reader,none,1,read,413.59,7.58,1.62,2056.19,4046.85,10027.01,26607.62,59383.55,12.85,101.76,96.07,3
+reader-buffered-writer,none_reader-buffered-writer,writer,none,1,write,1535.29,3.21,191.91,17.54,7831.55,11730.94,12779.52,13106.68,12.85,101.76,96.07,3

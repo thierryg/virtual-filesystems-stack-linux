@@ -1,0 +1,19 @@
+; SSD preconditioning: fill the device twice in sequence, then write it once at random.
+; Without it, reads of never-written blocks and writes to an empty SSD look far too fast.
+; DESTROYS DATA. Run it by hand once per SSD: DEV=/dev/nvme1n1 fio precondition.fio
+[global]
+filename=${DEV}
+ioengine=io_uring
+direct=1
+
+[fill]
+rw=write
+bs=1m
+iodepth=8
+loops=2
+
+[scatter]
+stonewall
+rw=randwrite
+bs=4k
+iodepth=64

@@ -1,0 +1,24 @@
+// D14-5: a starting point for the choice of a scheduler; the measurement decides.
+digraph sel {
+  rankdir=TB; nodesep=0.45; ranksep=0.3; bgcolor=white;
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=16, color="#4a6fa5", fontcolor="#1d2433"];
+  edge [fontname="DejaVu Sans", fontsize=15, color="#4a6fa5", fontcolor="#1d2433", arrowsize=0.8];
+  node [fillcolor="#fff4e0"];
+  q0 [label="Virtual or\nstacked device?"];
+  q1 [label="Shares or latency\nper process?"];
+  q2 [label="Slow device?\nHDD, SD, eMMC, USB"];
+  q3 [label="Request rate limited\nby the CPU?"];
+  q4 [label="Reads suffer from\ndeep writes?"];
+  node [fillcolor="#dff3e4"];
+  n0 [label="none\nschedule in the lower layer"];
+  b [label="bfq"];
+  d [label="mq-deadline"];
+  c [label="none + cgroup io.cost\nor io.latency"];
+  n1 [label="none"];
+  k [label="mq-deadline or kyber"];
+  { rank=same; q0; n0; } { rank=same; q1; q2; b; } { rank=same; q3; n1; } { rank=same; q4; k; }
+  q0 -> n0 [label="yes"]; q0 -> q1 [label="no"];
+  q1 -> q2 [label="yes"]; q2 -> b [label="yes"]; q2 -> c [label="no"];
+  q1 -> q3 [label="no"]; q3 -> n1 [label="yes"]; q3 -> q4 [label="no"];
+  q4 -> k [label="yes"]; q4 -> d [label="no, one queue"]; q4 -> n1 [label="no, many queues"];
+}

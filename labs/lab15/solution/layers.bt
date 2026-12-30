@@ -1,0 +1,37 @@
+// layers.bt - cut the path of the reads of "app" into intervals (average microseconds).
+//
+//   syscall     preadv() of the application: everything
+//   bio         bio queued to bio completed: stacked devices only. The completion of a
+//               request ends its bios without this event (blk_update_request()).
+//   bio_issue   bio queued to request sent to the driver: tags, scheduler
+//   device      request sent to the driver to completed
+//
+// Compare the lines from top to bottom: the first one that is much shorter than the
+// line above it shows that the time is between the two.
+// SPDX-License-Identifier: GPL-2.0-only
+tracepoint:syscalls:sys_enter_preadv,
+tracepoint:syscalls:sys_enter_preadv2 /comm == "app"/ { @s[tid] = nsecs; }
+tracepoint:syscalls:sys_exit_preadv,
+tracepoint:syscalls:sys_exit_preadv2 /@s[tid]/ {
+	@us["syscall", 0, 0] = avg((nsecs - @s[tid]) / 1000);
+	delete(@s[tid]);
+}
+tracepoint:block:block_bio_queue /strncmp(args.rwbs, "R", 1) == 0/ {
+	@q[args.dev, args.sector] = nsecs;
+}
+tracepoint:block:block_rq_issue /@q[args.dev, args.sector]/ {
+	@us["bio_issue", args.dev >> 20, args.dev & 0xfffff] =
+		avg((nsecs - @q[args.dev, args.sector]) / 1000);
+	@d[args.dev, args.sector] = nsecs;
+}
+tracepoint:block:block_rq_complete /@d[args.dev, args.sector]/ {
+	@us["device", args.dev >> 20, args.dev & 0xfffff] =
+		avg((nsecs - @d[args.dev, args.sector]) / 1000);
+	delete(@d[args.dev, args.sector]);
+}
+tracepoint:block:block_bio_complete /@q[args.dev, args.sector]/ {
+	@us["bio", args.dev >> 20, args.dev & 0xfffff] =
+		avg((nsecs - @q[args.dev, args.sector]) / 1000);
+	delete(@q[args.dev, args.sector]);
+}
+END { clear(@s); clear(@q); clear(@d); }

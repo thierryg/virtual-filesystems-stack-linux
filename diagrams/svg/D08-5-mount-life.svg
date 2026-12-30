@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" font-family="DejaVu Sans" fill="#1d2433">
+<circle cx="30" cy="205" r="11"/>
+<rect x="230" y="30" width="290" height="100" rx="8" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="244" y="56" font-size="16" font-weight="bold" xml:space="preserve">Detached</text>
+<text x="244" y="81" font-size="15" xml:space="preserve">in an anonymous namespace</text>
+<text x="244" y="104" font-size="15" xml:space="preserve">only a descriptor holds it</text>
+<rect x="230" y="280" width="290" height="125" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="244" y="306" font-size="16" font-weight="bold" xml:space="preserve">Attached</text>
+<text x="244" y="331" font-size="15" xml:space="preserve">in ns-&gt;mounts and in the hash</text>
+<text x="244" y="354" font-size="15" xml:space="preserve">visible in mountinfo</text>
+<text x="244" y="377" font-size="15" xml:space="preserve">propagated to peers and slaves</text>
+<rect x="660" y="150" width="270" height="125" rx="8" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="674" y="176" font-size="16" font-weight="bold" xml:space="preserve">Unmounted, still used</text>
+<text x="674" y="201" font-size="15" xml:space="preserve">MNT_UMOUNT, mnt_ns = NULL</text>
+<text x="674" y="224" font-size="15" xml:space="preserve">invisible to new lookups</text>
+<text x="674" y="247" font-size="15" xml:space="preserve">open files keep working</text>
+<rect x="975" y="30" width="215" height="100" rx="8" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="989" y="56" font-size="16" font-weight="bold" xml:space="preserve">Freed</text>
+<text x="989" y="81" font-size="15" xml:space="preserve">last mntput()</text>
+<text x="989" y="104" font-size="15" xml:space="preserve">cleanup_mnt()</text>
+<rect x="975" y="280" width="215" height="125" rx="8" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="989" y="306" font-size="16" font-weight="bold" xml:space="preserve">Superblock</text>
+<text x="989" y="331" font-size="15" xml:space="preserve">shut down if this was</text>
+<text x="989" y="354" font-size="15" xml:space="preserve">its last active user:</text>
+<text x="989" y="377" font-size="15" xml:space="preserve">deactivate_super()</text>
+<path d="M41,198 L120,80 L230,80" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M230.0,80.0 L219.0,85.5 L219.0,74.5 z" fill="#4a6fa5"/>
+<text x="130" y="40" font-size="15" text-anchor="middle" xml:space="preserve">fsmount()</text>
+<text x="130" y="62" font-size="15" text-anchor="middle" xml:space="preserve">open_tree(CLONE)</text>
+<path d="M41,212 L120,340 L230,340" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M230.0,340.0 L219.0,345.5 L219.0,334.5 z" fill="#4a6fa5"/>
+<text x="150" y="364" font-size="15" text-anchor="middle" xml:space="preserve">mount(2)</text>
+<path d="M375,130 L375,280" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M375.0,280.0 L369.5,269.0 L380.5,269.0 z" fill="#4a6fa5"/>
+<text x="385" y="212" font-size="15" xml:space="preserve">move_mount()</text>
+<path d="M520,60 L975,60" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M975.0,60.0 L964.0,65.5 L964.0,54.5 z" fill="#4a6fa5"/>
+<text x="745" y="50" font-size="15" text-anchor="middle" xml:space="preserve">close() of the descriptor</text>
+<path d="M520,310 L600,310 L600,215 L660,215" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M660.0,215.0 L649.0,220.5 L649.0,209.5 z" fill="#4a6fa5"/>
+<text x="530" y="300" font-size="15" xml:space="preserve"></text>
+<text x="612" y="300" font-size="15" xml:space="preserve">umount2(MNT_DETACH)</text>
+<path d="M520,375 L950,375 L950,105 L975,105" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M975.0,105.0 L964.0,110.5 L964.0,99.5 z" fill="#4a6fa5"/>
+<text x="735" y="366" font-size="15" text-anchor="middle" xml:space="preserve">umount2(), not busy</text>
+<path d="M800,150 L800,85 L975,85" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M975.0,85.0 L964.0,90.5 L964.0,79.5 z" fill="#4a6fa5"/>
+<text x="810" y="112" font-size="15" xml:space="preserve">last user leaves</text>
+<path d="M1082,130 L1082,280" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M1082.0,280.0 L1076.5,269.0 L1087.5,269.0 z" fill="#4a6fa5"/>
+<path d="M300,405 L300,430 L450,430 L450,405" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M450.0,405.0 L455.5,416.0 L444.5,416.0 z" fill="#4a6fa5"/>
+<text x="462" y="426" font-size="15" xml:space="preserve">move_mount(), pivot_root(): new place, same mount</text>
+</svg>

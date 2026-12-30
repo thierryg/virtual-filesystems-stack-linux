@@ -1,0 +1,17 @@
+digraph g {
+  rankdir=TB; nodesep=0.9; ranksep=0.8; bgcolor="white";
+  node [shape=plain, fontname="DejaVu Sans", fontsize=15, fontcolor="#1d2433"];
+  edge [color="#4a6fa5", fontname="DejaVu Sans", fontsize=14, fontcolor="#1d2433"];
+  bio [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#fff4e0" color="#4a6fa5"><tr><td><b>struct bio</b></td></tr><tr><td align="left" balign="left">bi_opf, bi_iter<br/>bi_io_vec[]<br/>bi_end_io</td></tr></table>>];
+  bdev [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>struct block_device</b></td></tr><tr><td align="left" balign="left">one per disk, partition<br/>bd_start_sect<br/>bd_holder</td></tr></table>>];
+  disk [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>struct gendisk</b></td></tr><tr><td align="left" balign="left">disk_name, part_tbl<br/>part0, fops<br/>private_data</td></tr></table>>];
+  q [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>struct request_queue</b></td></tr><tr><td align="left" balign="left">limits<br/>elevator<br/>queuedata</td></tr></table>>];
+  rq [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#fff4e0" color="#4a6fa5"><tr><td><b>struct request</b></td></tr><tr><td align="left" balign="left">cmd_flags, tag, state<br/>bio ... biotail<br/>+ driver data</td></tr></table>>];
+  hctx [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>struct blk_mq_hw_ctx</b></td></tr><tr><td align="left" balign="left">dispatch, tags<br/>driver_data</td></tr></table>>];
+  ops [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#dff3e4" color="#4a6fa5"><tr><td><b>struct blk_mq_ops</b></td></tr><tr><td align="left" balign="left">queue_rq, commit_rqs<br/>timeout, complete</td></tr></table>>];
+  set [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#dff3e4" color="#4a6fa5"><tr><td><b>struct blk_mq_tag_set</b></td></tr><tr><td align="left" balign="left">nr_hw_queues<br/>queue_depth, cmd_size<br/>tags[]</td></tr></table>>];
+  { rank=same; bio -> bdev [label="bi_bdev"]; bdev -> disk [label="bd_disk"]; disk -> q [label="queue"]; }
+  { rank=same; rq -> hctx [label="mq_hctx"]; hctx -> ops [style=invis]; ops -> set [label="ops", dir=back]; }
+  bio -> rq [label="  list of bios", dir=back]; bdev -> hctx [style=invis]; disk -> ops [style=invis];
+  q -> set [label="  tag_set"]; q -> hctx [label="1 to n", constraint=false];
+}

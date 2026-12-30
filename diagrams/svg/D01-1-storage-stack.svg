@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 570" width="1300" height="570">
+<rect width="1300" height="570" fill="#ffffff"/>
+<rect x="4" y="4" width="1292" height="48" rx="3" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="12" y="33.0" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1f3f6e" font-weight="bold">User space</text>
+<rect x="4" y="58" width="1292" height="42" rx="3" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="12" y="84.0" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1f3f6e" font-weight="bold">System calls</text>
+<rect x="4" y="106" width="1292" height="92" rx="3" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="12" y="157.0" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1f3f6e" font-weight="bold">VFS</text>
+<rect x="4" y="204" width="1292" height="196" rx="3" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="12" y="307.0" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1f3f6e" font-weight="bold">Filesystems</text>
+<rect x="4" y="406" width="1292" height="62" rx="3" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="12" y="442.0" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1f3f6e" font-weight="bold">Block layer</text>
+<rect x="4" y="474" width="1292" height="46" rx="3" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="12" y="502.0" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1f3f6e" font-weight="bold">Drivers</text>
+<rect x="4" y="526" width="1292" height="40" rx="3" fill="#ffffff" stroke="#c8d2e0" stroke-width="1"/>
+<text x="12" y="551.0" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#1f3f6e" font-weight="bold">Devices</text>
+<rect x="140" y="11" width="310" height="34" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="295.0" y="33.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">Application: read(), write(), fsync()</text>
+<rect x="462" y="11" width="262" height="34" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="593.0" y="33.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">io_uring rings (shared memory)</text>
+<rect x="738" y="11" width="240" height="34" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="858.0" y="33.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">mmap() loads and stores</text>
+<rect x="992" y="11" width="296" height="34" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1140.0" y="33.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">FUSE server, NFS mount helper</text>
+<rect x="140" y="65" width="1148" height="28" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="714.0" y="84.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">openat2 · read · write · fsync · io_uring_enter · fsopen · statx ·  page fault (no system call)</text>
+<rect x="140" y="113" width="196" height="48" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="238.0" y="132.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Path walk</text>
+<text x="238.0" y="152.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">dentry cache</text>
+<rect x="348" y="113" width="170" height="48" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="433.0" y="132.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Inode cache</text>
+<text x="433.0" y="152.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">i_rwsem, i_op</text>
+<rect x="530" y="113" width="176" height="48" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="618.0" y="132.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Mount tree</text>
+<text x="618.0" y="152.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">namespaces</text>
+<rect x="718" y="113" width="186" height="48" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="811.0" y="132.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Open files</text>
+<text x="811.0" y="152.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">struct file, f_op</text>
+<rect x="916" y="113" width="180" height="48" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1006.0" y="132.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Permissions</text>
+<text x="1006.0" y="152.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">DAC, ACL, LSM</text>
+<rect x="1108" y="113" width="180" height="48" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1198.0" y="132.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">fsnotify, locks</text>
+<text x="1198.0" y="152.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">leases</text>
+<text x="714" y="185" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#66728a">generic code: checks, locking, caches, then a call through an operation table</text>
+<rect x="140" y="212" width="560" height="72" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="420.0" y="233.6" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Block device filesystems</text>
+<text x="420.0" y="253.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">ext4 · XFS · Btrfs · F2FS</text>
+<text x="420.0" y="273.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">EROFS · SquashFS · FAT · exFAT</text>
+<rect x="712" y="212" width="150" height="72" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="787.0" y="233.6" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Raw flash</text>
+<text x="787.0" y="253.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">UBIFS</text>
+<text x="787.0" y="273.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">JFFS2</text>
+<rect x="874" y="212" width="150" height="72" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="949.0" y="233.6" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Network</text>
+<text x="949.0" y="253.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">NFS · SMB</text>
+<text x="949.0" y="273.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">Ceph · 9p</text>
+<rect x="1036" y="212" width="108" height="72" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1090.0" y="233.6" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">FUSE</text>
+<text x="1090.0" y="253.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">fuse</text>
+<text x="1090.0" y="273.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">virtiofs</text>
+<rect x="1156" y="212" width="132" height="72" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1222.0" y="233.6" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">No device</text>
+<text x="1222.0" y="253.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">proc · sysfs</text>
+<text x="1222.0" y="273.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">tmpfs</text>
+<rect x="140" y="294" width="884" height="46" rx="4" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="582.0" y="312.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Page cache (struct address_space): folios · readahead · dirty tracking · writeback by the flusher</text>
+<text x="582.0" y="332.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">one per inode; also used by FUSE and by tmpfs, which has no backing device</text>
+<rect x="140" y="350" width="420" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="350.0" y="366.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Mapping library: iomap, or buffer_head</text>
+<text x="350.0" y="386.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">file offset → sector, bio construction</text>
+<rect x="572" y="350" width="128" height="42" rx="4" fill="#fcf1f1" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="636.0" y="366.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Direct I/O</text>
+<text x="636.0" y="386.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">bypasses cache</text>
+<rect x="712" y="350" width="150" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="787.0" y="366.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">UBI (for UBIFS)</text>
+<text x="787.0" y="386.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">wear leveling</text>
+<rect x="874" y="350" width="150" height="42" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="949.0" y="366.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">netfs, fscache</text>
+<text x="949.0" y="386.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">requests</text>
+<rect x="1036" y="294" width="108" height="98" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1090.0" y="318.7" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">/dev/fuse</text>
+<text x="1090.0" y="338.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">queue or</text>
+<text x="1090.0" y="358.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">io_uring</text>
+<text x="1090.0" y="378.1" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">to a server</text>
+<rect x="1156" y="294" width="132" height="98" rx="4" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1222.0" y="318.7" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Memory only</text>
+<text x="1222.0" y="338.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">generated text</text>
+<text x="1222.0" y="358.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">or shmem</text>
+<text x="1222.0" y="378.1" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">folios</text>
+<rect x="140" y="413" width="150" height="48" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="215.0" y="432.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">struct bio</text>
+<text x="215.0" y="452.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">submit_bio()</text>
+<rect x="306" y="413" width="150" height="48" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="381.0" y="432.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">dm, md, loop</text>
+<text x="381.0" y="452.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">stacked devices</text>
+<rect x="472" y="413" width="228" height="48" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="586.0" y="432.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">blk-mq</text>
+<text x="586.0" y="452.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">scheduler, tags, hw queues</text>
+<line x1="290" y1="437" x2="306" y2="437" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="306.0,437.0 297.9,433.1 297.9,440.9" fill="#4a6fa5"/>
+<line x1="456" y1="437" x2="472" y2="437" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="472.0,437.0 463.9,433.1 463.9,440.9" fill="#4a6fa5"/>
+<rect x="712" y="413" width="150" height="48" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="787.0" y="432.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">MTD core</text>
+<text x="787.0" y="452.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">no block layer</text>
+<rect x="874" y="413" width="150" height="48" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="949.0" y="432.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433" font-weight="bold">Sockets</text>
+<text x="949.0" y="452.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">TCP, RDMA</text>
+<rect x="1036" y="413" width="252" height="48" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="1162.0" y="432.5" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">User-space daemon, or</text>
+<text x="1162.0" y="452.3" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">nothing below this line</text>
+<rect x="140" y="480" width="560" height="34" rx="4" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="420.0" y="502.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">NVMe · virtio-blk · SCSI (SATA, USB, UFS) · MMC (eMMC, SD) · null_blk</text>
+<rect x="712" y="480" width="150" height="34" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="787.0" y="502.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">NAND, SPI NOR</text>
+<rect x="874" y="480" width="150" height="34" rx="4" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="949.0" y="502.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">Network driver</text>
+<rect x="140" y="531" width="560" height="30" rx="4" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="420.0" y="551.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">SSD · hard disk · UFS · eMMC · SD card · USB key</text>
+<rect x="712" y="531" width="150" height="30" rx="4" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="787.0" y="551.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">Raw flash chip</text>
+<rect x="874" y="531" width="150" height="30" rx="4" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="949.0" y="551.4" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#1d2433">Remote server</text>
+<line x1="350" y1="392" x2="230" y2="413" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="230.0,413.0 238.7,415.5 237.3,407.7" fill="#4a6fa5"/>
+<line x1="636" y1="392" x2="240" y2="413" stroke="#b03a3a" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="240.0,413.0 248.3,416.5 247.9,408.7" fill="#b03a3a"/>
+<line x1="787" y1="392" x2="787" y2="413" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="787.0,413.0 790.9,404.9 783.1,404.9" fill="#4a6fa5"/>
+<line x1="787" y1="461" x2="787" y2="480" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="787.0,480.0 790.9,471.9 783.1,471.9" fill="#4a6fa5"/>
+<line x1="787" y1="514" x2="787" y2="531" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="787.0,531.0 790.9,522.9 783.1,522.9" fill="#4a6fa5"/>
+<line x1="949" y1="392" x2="949" y2="413" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="949.0,413.0 952.9,404.9 945.1,404.9" fill="#4a6fa5"/>
+<line x1="949" y1="461" x2="949" y2="480" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="949.0,480.0 952.9,471.9 945.1,471.9" fill="#4a6fa5"/>
+<line x1="949" y1="514" x2="949" y2="531" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="949.0,531.0 952.9,522.9 945.1,522.9" fill="#4a6fa5"/>
+<line x1="586" y1="461" x2="586" y2="480" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="586.0,480.0 589.9,471.9 582.1,471.9" fill="#4a6fa5"/>
+<line x1="420" y1="514" x2="420" y2="531" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="420.0,531.0 423.9,522.9 416.1,522.9" fill="#4a6fa5"/>
+<line x1="420" y1="198" x2="420" y2="212" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="420.0,212.0 423.9,203.9 416.1,203.9" fill="#4a6fa5"/>
+<line x1="787" y1="198" x2="787" y2="212" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="787.0,212.0 790.9,203.9 783.1,203.9" fill="#4a6fa5"/>
+<line x1="949" y1="198" x2="949" y2="212" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="949.0,212.0 952.9,203.9 945.1,203.9" fill="#4a6fa5"/>
+<line x1="1090" y1="198" x2="1090" y2="212" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="1090.0,212.0 1093.9,203.9 1086.1,203.9" fill="#4a6fa5"/>
+<line x1="1222" y1="198" x2="1222" y2="212" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="1222.0,212.0 1225.9,203.9 1218.1,203.9" fill="#4a6fa5"/>
+<line x1="420" y1="284" x2="420" y2="294" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="420.0,294.0 423.9,285.9 416.1,285.9" fill="#4a6fa5"/>
+<line x1="787" y1="284" x2="787" y2="294" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="787.0,294.0 790.9,285.9 783.1,285.9" fill="#4a6fa5"/>
+<line x1="949" y1="284" x2="949" y2="294" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="949.0,294.0 952.9,285.9 945.1,285.9" fill="#4a6fa5"/>
+<line x1="350" y1="340" x2="350" y2="350" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="350.0,350.0 353.9,341.9 346.1,341.9" fill="#4a6fa5"/>
+<line x1="787" y1="340" x2="787" y2="350" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="787.0,350.0 790.9,341.9 783.1,341.9" fill="#4a6fa5"/>
+<line x1="949" y1="340" x2="949" y2="350" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="949.0,350.0 952.9,341.9 945.1,341.9" fill="#4a6fa5"/>
+<line x1="1090" y1="284" x2="1090" y2="294" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="1090.0,294.0 1093.9,285.9 1086.1,285.9" fill="#4a6fa5"/>
+<line x1="1222" y1="284" x2="1222" y2="294" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="1222.0,294.0 1225.9,285.9 1218.1,285.9" fill="#4a6fa5"/>
+</svg>

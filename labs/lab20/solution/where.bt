@@ -1,0 +1,36 @@
+#!/usr/bin/env bpftrace
+/*
+ * where.bt - lab 20: where a cycle of the gateway spends its time, layer by layer.
+ *
+ *   bpftrace where.bt             run it before the gateway starts; stop with Ctrl-C
+ *
+ * Totals in microseconds for the threads named "gateway":
+ *   @syscall_us      time in each system call (a sleep between two cycles is not counted)
+ *   @copy_up_us      part of open() that overlayfs spends to copy a file to the upper layer
+ *   @fs_us           fsync() measured in ext4, below overlayfs
+ *   @requests        requests sent to the device, by type, and by the process that sent them
+ * Load the overlay module first: the probes need its symbols.
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+tracepoint:raw_syscalls:sys_enter /comm == "gateway"/ { @s[tid] = nsecs; }
+tracepoint:raw_syscalls:sys_exit /@s[tid]/
+{
+	/* x86-64 numbers: clock_nanosleep is 230 */
+	if (args.id != 230) { @syscall_us[args.id] = sum((nsecs - @s[tid]) / 1000); }
+	delete(@s, tid);
+}
+kprobe:ovl_copy_up_flags /comm == "gateway"/ { @c[tid] = nsecs; }
+kretprobe:ovl_copy_up_flags /@c[tid]/
+{
+	@copy_up_us = sum((nsecs - @c[tid]) / 1000);
+	delete(@c, tid);
+}
+kprobe:ext4_sync_file /comm == "gateway"/ { @f[tid] = nsecs; }
+kretprobe:ext4_sync_file /@f[tid]/
+{
+	@fs_us = sum((nsecs - @f[tid]) / 1000);
+	delete(@f, tid);
+}
+tracepoint:block:block_rq_issue { @requests[args.rwbs, comm] = count(); }
+END { clear(@s); clear(@c); clear(@f); }

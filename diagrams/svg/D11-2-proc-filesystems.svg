@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" font-family="DejaVu Sans" fill="#1d2433">
+<rect x="14" y="14" width="235" height="415.5" rx="8" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="26" y="34.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="34.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">sysfs</text>
+<text x="26" y="61.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="61.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">tmpfs</text>
+<text x="26" y="89.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="89.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">proc</text>
+<text x="26" y="116.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="116.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">cgroup</text>
+<text x="26" y="144.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="144.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">cgroup2</text>
+<text x="26" y="171.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="171.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">devtmpfs</text>
+<text x="26" y="199.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="199.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">binfmt_misc</text>
+<text x="26" y="226.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="226.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">debugfs</text>
+<text x="26" y="254.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="254.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">tracefs</text>
+<text x="26" y="281.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="281.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">sockfs</text>
+<text x="26" y="309.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="309.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">bpf</text>
+<text x="26" y="336.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="336.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">pipefs</text>
+<text x="26" y="364.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="364.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">ramfs</text>
+<text x="26" y="391.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="391.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">hugetlbfs</text>
+<text x="26" y="419.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="104" y="419.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">devpts</text>
+<rect x="610" y="14" width="235" height="140.5" rx="8" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="622" y="34.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve"></text>
+<text x="700" y="34.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">ext3</text>
+<text x="622" y="61.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve"></text>
+<text x="700" y="61.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">ext2</text>
+<text x="622" y="89.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve"></text>
+<text x="700" y="89.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">ext4</text>
+<text x="622" y="116.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve"></text>
+<text x="700" y="116.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">msdos</text>
+<text x="622" y="144.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve"></text>
+<text x="700" y="144.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">iso9660</text>
+<rect x="610" y="165.5" width="235" height="85.5" rx="8" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="622" y="185.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="700" y="185.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">9p</text>
+<text x="622" y="213.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="700" y="213.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">mqueue</text>
+<text x="622" y="240.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="700" y="240.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">selinuxfs</text>
+<rect x="610" y="262.0" width="235" height="140.5" rx="8" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="622" y="282.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve"></text>
+<text x="700" y="282.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">xfs</text>
+<text x="622" y="309.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve"></text>
+<text x="700" y="309.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">fuseblk</text>
+<text x="622" y="337.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="700" y="337.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">fuse</text>
+<text x="622" y="364.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">nodev</text>
+<text x="700" y="364.5" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">fusectl</text>
+<text x="622" y="392.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve"></text>
+<text x="700" y="392.0" font-size="15" font-family="DejaVu Sans Mono" xml:space="preserve">btrfs</text>
+<path d="M276,160.25 L251,160.25" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M251.0,160.2 L262.0,154.8 L262.0,165.8 z" fill="#4a6fa5"/>
+<text x="284" y="106.25" font-size="16" font-weight="bold" xml:space="preserve">No block device needed</text>
+<text x="284" y="128.2" font-size="15" xml:space="preserve">Built in, first initcalls.</text>
+<text x="284" y="149.2" font-size="15" xml:space="preserve">Order: registration, not</text>
+<text x="284" y="170.2" font-size="15" xml:space="preserve">alphabetical.</text>
+<text x="284" y="191.2" font-size="15" xml:space="preserve"></text>
+<text x="284" y="212.2" font-size="15" xml:space="preserve">sockfs and pipefs cannot be</text>
+<text x="284" y="233.2" font-size="15" xml:space="preserve">mounted from user space:</text>
+<text x="284" y="254.2" font-size="15" xml:space="preserve">listed does not mean usable.</text>
+<path d="M872,82.75 L847,82.75" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M847.0,82.8 L858.0,77.2 L858.0,88.2 z" fill="#4a6fa5"/>
+<text x="880" y="68.75" font-size="16" font-weight="bold" xml:space="preserve">Block device needed</text>
+<text x="880" y="90.8" font-size="15" xml:space="preserve">nodev absent, the tab stays.</text>
+<text x="880" y="111.8" font-size="15" xml:space="preserve">ext4 registers three names.</text>
+<path d="M872,206.75 L847,206.75" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M847.0,206.8 L858.0,201.2 L858.0,212.2 z" fill="#4a6fa5"/>
+<text x="880" y="192.75" font-size="16" font-weight="bold" xml:space="preserve">Built in, later</text>
+<text x="880" y="214.8" font-size="15" xml:space="preserve">9p: network or host share;</text>
+<text x="880" y="235.8" font-size="15" xml:space="preserve">not virtual.</text>
+<path d="M872,330.75 L847,330.75" fill="none" stroke="#4a6fa5" stroke-width="1.8"/>
+<path d="M847.0,330.8 L858.0,325.2 L858.0,336.2 z" fill="#4a6fa5"/>
+<text x="880" y="300.75" font-size="16" font-weight="bold" xml:space="preserve">Added by modules</text>
+<text x="880" y="322.8" font-size="15" xml:space="preserve">xfs: loaded by mount -t xfs</text>
+<text x="880" y="343.8" font-size="15" xml:space="preserve">fuse.ko: three types</text>
+<text x="880" y="364.8" font-size="15" xml:space="preserve">btrfs: loaded by a user</text>
+<text x="880" y="385.8" font-size="15" xml:space="preserve">whose mount then failed</text>
+</svg>

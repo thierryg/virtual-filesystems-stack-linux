@@ -1,0 +1,15 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Normal
+    Normal --> Waiting: no reply
+    Waiting --> Normal: reply
+    Waiting --> Failed: soft: timeout
+    Waiting --> Retrying: hard: timeout
+    Retrying --> Normal: server is back
+    Retrying --> Killed: fatal signal
+    Failed: Failed
+    Failed: EIO, or ETIMEDOUT with softerr
+    Retrying: Retrying, state D
+    Retrying: log "still trying"
+    Killed: Killed
+    Killed: unwritten data is lost

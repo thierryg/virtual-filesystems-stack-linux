@@ -1,0 +1,9 @@
+part,case,job,scheduler,iodepth,rw,iops,spread_pct,mib_s,p50_us,p95_us,p99_us,p999_us,max_us,cpu_us_per_io,req_kib,merged_pct,runs
+bfq-tunables,bfq_reader-direct-writer_low_latency-1_slice_idle-8,reader,bfq,64,read,471.05,1.21,1.84,2072.58,2179.07,4112.38,4292.61,5008.23,20.24,99.42,0.0,3
+bfq-tunables,bfq_reader-direct-writer_low_latency-1_slice_idle-8,writer,bfq,64,write,1838.06,5.34,230.54,2179.07,147849.22,238026.75,10133438.46,10249644.07,20.24,99.42,0.0,3
+bfq-tunables,bfq_reader-direct-writer_low_latency-0_slice_idle-8,reader,bfq,64,read,430.91,1.5,1.68,2088.96,4112.38,4227.07,4882.43,5408.1,24.53,99.92,0.0,3
+bfq-tunables,bfq_reader-direct-writer_low_latency-0_slice_idle-8,writer,bfq,64,write,1473.65,24.66,184.99,42205.18,135266.3,191889.41,283115.52,432401.62,24.53,99.92,0.0,3
+bfq-tunables,bfq_reader-direct-writer_low_latency-0_slice_idle-0,reader,bfq,64,read,431.81,1.92,1.69,2072.58,4112.38,4227.07,4882.43,5870.88,28.45,99.77,0.0,3
+bfq-tunables,bfq_reader-direct-writer_low_latency-0_slice_idle-0,writer,bfq,64,write,1473.86,0.46,185.01,38010.88,135266.3,204472.32,287309.82,404799.68,28.45,99.77,0.0,3
+bfq-tunables,bfq_reader-direct-writer_low_latency-1_slice_idle-0,reader,bfq,64,read,363.45,35.77,1.42,2088.96,4145.15,5210.11,93847.55,178551.84,26.83,101.02,0.0,3
+bfq-tunables,bfq_reader-direct-writer_low_latency-1_slice_idle-0,writer,bfq,64,write,1201.99,16.35,151.03,43778.05,189792.26,362807.3,501219.33,692389.34,26.83,101.02,0.0,3

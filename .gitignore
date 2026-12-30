@@ -1,0 +1,29 @@
+# Local reference documents: never committed
+book/other/
+# Generated PDFs and build output
+book/*.pdf
+build/
+diagrams/build/
+*.tmp
+__pycache__/
+*.pyc
+# Compiled code
+*.o
+*.ko
+*.mod
+*.mod.c
+.*.cmd
+Module.symvers
+modules.order
+# sshfs leftovers
+.fuse_hidden*
+# User programs built in place
+/src/01-hellofs-fuse/hellofs
+/src/02-mirrorfs-fuse/mirrorfs
+/src/03-procstatfs-fuse/procstatfs
+/src/03-procstatfs-fuse/poll_ticks
+/src/04-tinyfs-common/mkfs.tinyfs
+/src/05-tinyfs-fuse/tinyfs-fuse
+/src/09-mount-api/newmount
+/src/09-mount-api/lsmnt
+/src/09-mount-api/mntwatch

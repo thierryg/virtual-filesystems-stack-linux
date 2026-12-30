@@ -1,0 +1,28 @@
+#!/usr/bin/env bpftrace
+/*
+ * open-latency.bt - latency of the path walk of open(), split by what the walk had to do.
+ *
+ *   open-latency.bt COMM          stop with Ctrl-C, or run with -c 'command'
+ *
+ * Teaches: a walk that stays in the dentry cache costs microseconds or less; a walk
+ * that calls the filesystem costs a directory lookup and often a device access.
+ * do_file_open() is the entry point since the rework that removed do_filp_open().
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+kprobe:do_file_open /comm == str($1)/ { @start[tid] = nsecs; @miss[tid] = 0; }
+kprobe:d_alloc_parallel /@start[tid]/ { @miss[tid] = 1; }
+kretprobe:do_file_open /@start[tid]/
+{
+	$ns = nsecs - @start[tid];
+	if (@miss[tid]) {
+		@open_ns["asked the filesystem"] = hist($ns);
+		@average_ns["asked the filesystem"] = avg($ns);
+	} else {
+		@open_ns["dentry cache only"] = hist($ns);
+		@average_ns["dentry cache only"] = avg($ns);
+	}
+	delete(@start, tid);
+	delete(@miss, tid);
+}
+END { clear(@start); clear(@miss); }

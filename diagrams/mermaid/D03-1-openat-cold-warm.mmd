@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant A as Application
+    participant W as Path walk<br/>fs/namei.c
+    participant D as Dentry cache
+    participant F as Filesystem
+    participant B as Block layer
+    A->>W: openat2("dir/file")
+    Note over A,W: path_openat(), RCU-walk first
+    W->>D: __d_lookup_rcu(dir, "file")
+    alt Warm: dentry in cache
+        D-->>W: dentry and d_seq, no lock, no reference
+        W->>D: complete_walk(): take references, check d_seq
+    else Cold: not in cache
+        D-->>W: NULL, so try_to_unlazy() switches to ref-walk
+        W->>D: lookup_open(): shared i_rwsem, d_alloc_parallel()
+        W->>F: i_op->lookup(dir, dentry)
+        F->>B: read directory block, then inode block
+        B-->>F: data
+        F-->>D: iget_locked(), d_splice_alias()
+    end
+    W->>F: do_dentry_open(): f_op->open()
+    W-->>A: file descriptor

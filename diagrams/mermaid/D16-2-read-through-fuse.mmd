@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant A as Application
+  participant V as VFS and page cache
+  participant F as fs/fuse
+  participant D as /dev/fuse queues
+  participant L as libfuse worker
+  participant H as Handler
+  L->>D: read(fd), sleeps in fuse_dev_do_read()
+  A->>V: read(fd, buf, 4096)
+  V->>F: fuse_readahead(), page not cached
+  F->>D: READ request with a unique ID
+  Note over A: sleeps until the folio is up to date
+  D-->>L: fuse_in_header + fuse_read_in
+  L->>H: read(path, size, offset, fi)
+  H-->>L: data or -errno
+  L->>D: writev(fuse_out_header, data)
+  D->>F: copy into the folios, fuse_request_end()
+  F-->>V: folios up to date
+  V-->>A: copy to the user buffer
+  L->>D: read(fd), next request

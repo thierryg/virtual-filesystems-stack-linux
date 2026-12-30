@@ -1,0 +1,26 @@
+# function	layer (vfs, fs, cache, block, driver)
+vfs_read	vfs
+rw_verify_area	vfs
+security_file_permission	vfs
+ext4_file_read_iter	fs
+generic_file_read_iter	cache
+filemap_read	cache
+filemap_get_pages	cache
+page_cache_sync_ra	cache
+page_cache_ra_order	cache
+page_cache_ra_unbounded	cache
+filemap_add_folio	cache
+read_pages	cache
+ext4_readahead	fs
+ext4_mpage_readpages	fs
+ext4_map_blocks	fs
+submit_bio	block
+submit_bio_noacct	block
+blk_mq_submit_bio	block
+blk_finish_plug	block
+__blk_flush_plug	block
+blk_mq_dispatch_queue_requests	block
+virtio_queue_rq	driver
+virtio_queue_rqs	driver
+virtqueue_notify	driver
+io_schedule	cache

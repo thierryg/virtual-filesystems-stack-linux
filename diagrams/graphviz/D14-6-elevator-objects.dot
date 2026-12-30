@@ -1,0 +1,13 @@
+// D14-6: objects of the elevator framework (block/elevator.h).
+digraph elv {
+  rankdir=LR; nodesep=0.3; ranksep=0.9; bgcolor=white;
+  node [shape=record, style="filled,rounded", fontname="DejaVu Sans", fontsize=15, color="#4a6fa5", fontcolor="#1d2433", fillcolor="#eef3fb"];
+  edge [fontname="DejaVu Sans Mono", fontsize=14, color="#4a6fa5", fontcolor="#1d2433", arrowsize=0.8];
+  q [label="request_queue|elevator (NULL with none)\lnr_requests, async_depth\lelevator_lock\l"];
+  e [label="elevator_queue|type\let\lelevator_data\lhash: back merges\l"];
+  t [label="elevator_type|elevator_name, elevator_alias\lelevator_attrs: tunables\lops\lone per scheduler\l", fillcolor="#fff4e0"];
+  g [label="elevator_tags|tags[]: scheduler tags of each\lhardware queue\l"];
+  p [label="private data|deadline_data\lkyber_queue_data\lbfq_data\l", fillcolor="#dff3e4"];
+  o [label="elevator_mq_ops|insert_requests()\ldispatch_request()\lfinish_request()\llimit_depth(), ...\l", fillcolor="#fff4e0"];
+  q -> e; e -> t [label="type"]; e -> g [label="et"]; e -> p [label="elevator_data"]; t -> o [label="ops"];
+}

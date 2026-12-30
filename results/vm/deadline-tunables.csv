@@ -1,0 +1,13 @@
+part,case,job,scheduler,iodepth,rw,iops,spread_pct,mib_s,p50_us,p95_us,p99_us,p999_us,max_us,cpu_us_per_io,req_kib,merged_pct,runs
+deadline-tunables,mq-deadline_nr_requests-128,reader,mq-deadline,64,read,114.58,1.2,0.45,8224.77,10289.15,10420.22,10813.44,12128.95,11.49,120.71,0.0,3
+deadline-tunables,mq-deadline_nr_requests-128,writer,mq-deadline,64,write,1827.2,1.22,229.19,34865.15,35389.44,37486.59,57409.54,67728.45,11.49,120.71,0.0,3
+deadline-tunables,mq-deadline_writes_starved-8,reader,mq-deadline,64,read,52.77,12.55,0.21,14352.38,51118.08,76021.76,94896.13,95361.97,11.94,124.62,0.0,3
+deadline-tunables,mq-deadline_writes_starved-8,writer,mq-deadline,64,write,1888.98,0.83,236.91,32636.93,64749.57,89653.25,126353.41,190234.29,11.94,124.62,0.0,3
+deadline-tunables,mq-deadline_async_depth-2,reader,mq-deadline,64,read,487.65,2.3,1.9,2039.81,2113.54,2179.07,2736.13,3105.83,14.95,86.28,0.0,3
+deadline-tunables,mq-deadline_async_depth-2,writer,mq-deadline,64,write,951.13,1.21,119.67,67633.15,126353.41,166723.58,229638.14,331315.56,14.95,86.28,0.0,3
+deadline-tunables,mq-deadline_default,reader,mq-deadline,64,read,53.5,15.76,0.21,14352.38,50593.79,74973.18,147849.22,147505.7,10.63,124.68,0.0,3
+deadline-tunables,mq-deadline_default,writer,mq-deadline,64,write,1903.73,2.0,238.75,32112.64,66322.43,90701.82,129499.14,188653.34,10.63,124.68,0.0,3
+deadline-tunables,mq-deadline_fifo_batch-64,reader,mq-deadline,64,read,51.39,11.37,0.2,14483.46,53739.52,82313.22,113770.5,113559.17,14.59,124.63,0.0,3
+deadline-tunables,mq-deadline_fifo_batch-64,writer,mq-deadline,64,write,1876.62,2.04,235.36,32899.07,66846.72,92798.98,129499.14,284213.91,14.59,124.63,0.0,3
+deadline-tunables,mq-deadline_fifo_batch-1,reader,mq-deadline,64,read,52.34,11.83,0.2,12386.3,57933.82,88604.67,183500.8,184385.36,13.28,124.46,0.0,3
+deadline-tunables,mq-deadline_fifo_batch-1,writer,mq-deadline,64,write,1874.33,2.35,235.08,32899.07,66322.43,91750.4,132644.86,202199.27,13.28,124.46,0.0,3

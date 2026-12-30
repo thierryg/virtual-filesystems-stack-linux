@@ -1,0 +1,41 @@
+classDiagram
+  direction LR
+  class tfs {
+    server memory
+    fd, ro
+    meta, mapped metadata
+    free_blocks, next_block
+  }
+  class nlookup {
+    server memory
+    one counter per inode
+    kernel references
+  }
+  class tinyfs_super_block {
+    on disk
+    s_blocks_count
+    s_inodes_count
+    s_state
+  }
+  class tinyfs_inode {
+    on disk
+    i_mode, i_nlink, i_size
+    i_generation
+    i_extent_count
+  }
+  class tinyfs_extent {
+    on disk
+    e_logical, e_physical
+    e_len
+  }
+  class tinyfs_dirent {
+    on disk
+    d_ino, d_type
+    d_name_len, d_name
+  }
+  tfs "1" --> "1" tinyfs_super_block : sb
+  tfs "1" --> "*" tinyfs_inode : table
+  tinyfs_inode "1" *-- "0..16" tinyfs_extent : i_extent
+  tinyfs_extent ..> tinyfs_dirent : blocks of a directory
+  tinyfs_dirent ..> tinyfs_inode : names, by d_ino
+  nlookup ..> tinyfs_inode : delays the free

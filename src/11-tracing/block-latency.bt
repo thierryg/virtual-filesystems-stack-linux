@@ -1,0 +1,31 @@
+#!/usr/bin/env bpftrace
+/*
+ * block-latency.bt - where the time of a block I/O goes, layer by layer.
+ *
+ *   block-latency.bt              stop with Ctrl-C, or run with -c 'command'
+ *
+ * Histograms, in microseconds, keyed by operation (R, W, F, ...):
+ *   @queued_us   bio submitted  -> request sent to the driver (plug, scheduler, tags)
+ *   @device_us   request sent   -> completion (driver and device)
+ * Teaches: a long @queued_us means congestion above the device; a long @device_us is the device.
+ * A bio merged into an existing request has no issue event of its own and is not counted.
+ * Empty flushes have no sector, so they are only counted in @flushes.
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+tracepoint:block:block_bio_queue /args.nr_sector/ { @q[args.dev, args.sector] = nsecs; }
+tracepoint:block:block_rq_issue /args.nr_sector/
+{
+	if (@q[args.dev, args.sector]) {
+		@queued_us[args.rwbs] = hist((nsecs - @q[args.dev, args.sector]) / 1000);
+		delete(@q, (args.dev, args.sector));
+	}
+	@d[args.dev, args.sector] = nsecs;
+}
+tracepoint:block:block_rq_issue /!args.nr_sector/ { @flushes = count(); }
+tracepoint:block:block_rq_complete /@d[args.dev, args.sector]/
+{
+	@device_us[args.rwbs] = hist((nsecs - @d[args.dev, args.sector]) / 1000);
+	delete(@d, (args.dev, args.sector));
+}
+END { clear(@q); clear(@d); }

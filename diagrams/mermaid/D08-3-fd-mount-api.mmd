@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant U as newmount
+    participant X as Context (fsfd)
+    participant D as Driver
+    participant M as Mount (mntfd)
+    participant T as Mount tree
+    U->>X: fsopen("ext4")
+    U->>X: fsconfig(SET_STRING, "source", "/dev/vda")
+    U->>X: fsconfig(SET_STRING, "colour", "red")
+    X->>D: parse_param()
+    D-->>X: error, message queued
+    U->>X: read(fsfd)
+    X-->>U: "e ..." one message per read()
+    U->>X: fsconfig(CMD_CREATE)
+    X->>D: get_tree(): build superblock
+    U->>X: fsmount(fsfd, attributes)
+    X->>M: detached mount
+    U->>M: move_mount(mntfd, "", AT_FDCWD, "/mnt")
+    M->>T: attached, propagated

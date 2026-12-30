@@ -1,0 +1,24 @@
+7.4.0-debug /dev/vda
+device                 not reported
+ext4                   unit_min=0 unit_max=0 segments_max=0
+ext4 bigalloc 64K      unit_min=0 unit_max=0 segments_max=0
+xfs reflink=1          unit_min=4096 unit_max=4194304 segments_max=1
+xfs reflink=0          unit_min=0 unit_max=0 segments_max=0
+btrfs                  not reported
+f2fs                   not reported
+7.4.0-debug /dev/nvme0n1
+device                 unit_min=512 unit_max=512 segments_max=1
+ext4                   unit_min=0 unit_max=0 segments_max=0
+ext4 bigalloc 64K      unit_min=0 unit_max=0 segments_max=0
+xfs reflink=1          unit_min=4096 unit_max=4194304 segments_max=1
+xfs reflink=0          unit_min=0 unit_max=0 segments_max=0
+btrfs                  not reported
+f2fs                   not reported
+7.4.0-debug /dev/sda
+device                 not reported
+ext4                   unit_min=0 unit_max=0 segments_max=0
+ext4 bigalloc 64K      unit_min=0 unit_max=0 segments_max=0
+xfs reflink=1          unit_min=4096 unit_max=4194304 segments_max=1
+xfs reflink=0          unit_min=0 unit_max=0 segments_max=0
+btrfs                  not reported
+f2fs                   not reported

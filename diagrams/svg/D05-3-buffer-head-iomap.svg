@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 560" font-family="DejaVu Sans">
+<title>buffer_head and iomap compared</title>
+<rect width="1240" height="560" fill="#ffffff"/>
+<text x="20" y="26" font-size="17" text-anchor="start" fill="#1d2433" font-weight="bold">buffer_head: one question per block</text>
+<text x="660" y="26" font-size="17" text-anchor="start" fill="#1d2433" font-weight="bold">iomap: one question per extent</text>
+<rect x="20" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="54" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">0</text>
+<rect x="88" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="122" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">1</text>
+<rect x="156" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="190" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">2</text>
+<rect x="224" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="258" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">3</text>
+<rect x="292" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="326" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">4</text>
+<rect x="360" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="394" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">5</text>
+<rect x="428" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="462" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">6</text>
+<rect x="496" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="530" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">7</text>
+<text x="20" y="112" font-size="15" text-anchor="start" fill="#1d2433">one 32 KiB folio, 4 KiB blocks</text>
+<rect x="660" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="694" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">0</text>
+<rect x="728" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="762" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">1</text>
+<rect x="796" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="830" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">2</text>
+<rect x="864" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="898" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">3</text>
+<rect x="932" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="966" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">4</text>
+<rect x="1000" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1034" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">5</text>
+<rect x="1068" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1102" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">6</text>
+<rect x="1136" y="48" width="68" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="1170" y="73.25" font-size="15" text-anchor="middle" fill="#1d2433">7</text>
+<text x="660" y="112" font-size="15" text-anchor="start" fill="#1d2433">one 32 KiB folio, 4 KiB blocks</text>
+<rect x="26" y="130" width="56" height="34" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="54" y="152.25" font-size="15" text-anchor="middle" fill="#1d2433">bh</text>
+<rect x="94" y="130" width="56" height="34" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="122" y="152.25" font-size="15" text-anchor="middle" fill="#1d2433">bh</text>
+<rect x="162" y="130" width="56" height="34" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="190" y="152.25" font-size="15" text-anchor="middle" fill="#1d2433">bh</text>
+<rect x="230" y="130" width="56" height="34" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="258" y="152.25" font-size="15" text-anchor="middle" fill="#1d2433">bh</text>
+<rect x="298" y="130" width="56" height="34" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="326" y="152.25" font-size="15" text-anchor="middle" fill="#1d2433">bh</text>
+<rect x="366" y="130" width="56" height="34" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="394" y="152.25" font-size="15" text-anchor="middle" fill="#1d2433">bh</text>
+<rect x="434" y="130" width="56" height="34" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="462" y="152.25" font-size="15" text-anchor="middle" fill="#1d2433">bh</text>
+<rect x="502" y="130" width="56" height="34" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="530" y="152.25" font-size="15" text-anchor="middle" fill="#1d2433">bh</text>
+<text x="20" y="186" font-size="15" text-anchor="start" fill="#1d2433">8 struct buffer_head, linked from folio-&gt;private</text>
+<rect x="660" y="130" width="544" height="34" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="932" y="152.25" font-size="15" text-anchor="middle" fill="#1d2433">struct iomap_folio_state: 2 bits per block (uptodate, dirty)</text>
+<text x="660" y="186" font-size="15" text-anchor="start" fill="#1d2433">one small allocation, only when the folio has several blocks</text>
+<polyline points="54,200 54,232" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="54.0,232.0 58.5,222.0 49.5,222.0" fill="#4a6fa5"/>
+<polyline points="122,200 122,232" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="122.0,232.0 126.5,222.0 117.5,222.0" fill="#4a6fa5"/>
+<polyline points="190,200 190,232" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="190.0,232.0 194.5,222.0 185.5,222.0" fill="#4a6fa5"/>
+<polyline points="258,200 258,232" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="258.0,232.0 262.5,222.0 253.5,222.0" fill="#4a6fa5"/>
+<polyline points="326,200 326,232" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="326.0,232.0 330.5,222.0 321.5,222.0" fill="#4a6fa5"/>
+<polyline points="394,200 394,232" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="394.0,232.0 398.5,222.0 389.5,222.0" fill="#4a6fa5"/>
+<polyline points="462,200 462,232" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="462.0,232.0 466.5,222.0 457.5,222.0" fill="#4a6fa5"/>
+<polyline points="530,200 530,232" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="530.0,232.0 534.5,222.0 525.5,222.0" fill="#4a6fa5"/>
+<rect x="20" y="234" width="544" height="48" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="292" y="263.95" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">get_block(inode, iblock, bh, create)</text>
+<text x="20" y="304" font-size="15" text-anchor="start" fill="#1d2433">called up to 8 times; answers in bh-&gt;b_blocknr and BH_ flags</text>
+<polyline points="932,200 932,232" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="932.0,232.0 936.5,222.0 927.5,222.0" fill="#4a6fa5"/>
+<rect x="660" y="234" width="544" height="48" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="932" y="263.95" font-size="17" text-anchor="middle" fill="#1d2433" font-weight="bold">iomap_next(iter, iomap, srcmap)</text>
+<text x="660" y="304" font-size="15" text-anchor="start" fill="#1d2433">called once: offset, length, addr, type; it ends the previous mapping</text>
+<polyline points="54,320 54,350" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="54.0,350.0 58.5,340.0 49.5,340.0" fill="#4a6fa5"/>
+<polyline points="122,320 122,350" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="122.0,350.0 126.5,340.0 117.5,340.0" fill="#4a6fa5"/>
+<polyline points="190,320 190,350" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="190.0,350.0 194.5,340.0 185.5,340.0" fill="#4a6fa5"/>
+<polyline points="258,320 258,350" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="258.0,350.0 262.5,340.0 253.5,340.0" fill="#4a6fa5"/>
+<polyline points="326,320 326,350" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="326.0,350.0 330.5,340.0 321.5,340.0" fill="#4a6fa5"/>
+<polyline points="394,320 394,350" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="394.0,350.0 398.5,340.0 389.5,340.0" fill="#4a6fa5"/>
+<polyline points="462,320 462,350" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="462.0,350.0 466.5,340.0 457.5,340.0" fill="#4a6fa5"/>
+<polyline points="530,320 530,350" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="530.0,350.0 534.5,340.0 525.5,340.0" fill="#4a6fa5"/>
+<rect x="26" y="352" width="56" height="34" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="54" y="374.25" font-size="15" text-anchor="middle" fill="#1d2433">bio</text>
+<rect x="94" y="352" width="56" height="34" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="122" y="374.25" font-size="15" text-anchor="middle" fill="#1d2433">bio</text>
+<rect x="162" y="352" width="56" height="34" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="190" y="374.25" font-size="15" text-anchor="middle" fill="#1d2433">bio</text>
+<rect x="230" y="352" width="56" height="34" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="258" y="374.25" font-size="15" text-anchor="middle" fill="#1d2433">bio</text>
+<rect x="298" y="352" width="56" height="34" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="326" y="374.25" font-size="15" text-anchor="middle" fill="#1d2433">bio</text>
+<rect x="366" y="352" width="56" height="34" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="394" y="374.25" font-size="15" text-anchor="middle" fill="#1d2433">bio</text>
+<rect x="434" y="352" width="56" height="34" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="462" y="374.25" font-size="15" text-anchor="middle" fill="#1d2433">bio</text>
+<rect x="502" y="352" width="56" height="34" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="530" y="374.25" font-size="15" text-anchor="middle" fill="#1d2433">bio</text>
+<text x="20" y="408" font-size="15" text-anchor="start" fill="#1d2433">block_read_full_folio(), __block_write_full_folio():</text>
+<text x="20" y="428" font-size="15" text-anchor="start" fill="#1d2433">one bio per block, merged later by the block layer</text>
+<polyline points="932,320 932,350" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+<polygon points="932.0,350.0 936.5,340.0 927.5,340.0" fill="#4a6fa5"/>
+<rect x="660" y="352" width="544" height="34" rx="6" fill="#f6f2fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="932" y="374.25" font-size="15" text-anchor="middle" fill="#1d2433">one bio for the range (fs/iomap/bio.c, ioend.c)</text>
+<text x="660" y="408" font-size="15" text-anchor="start" fill="#1d2433">iomap_bio_read_folio_range(), iomap_add_to_ioend():</text>
+<text x="660" y="428" font-size="15" text-anchor="start" fill="#1d2433">the bio keeps growing over the next folios</text>
+<polyline points="612,40 612,440" fill="none" stroke="#4a6fa5" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="20" y="456" width="1200" height="84" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="620" y="493.2" font-size="16" text-anchor="middle" fill="#1d2433">Same result on disk. mpage_readahead() already builds large bios from get_block() answers,</text>
+<text x="620" y="514" font-size="16" text-anchor="middle" fill="#1d2433">but falls back to block_read_full_folio() when a folio is not one contiguous range.</text>
+</svg>

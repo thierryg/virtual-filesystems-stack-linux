@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant A as Application
+    participant E as ext4_sync_file()
+    participant P as Page cache
+    participant J as jbd2 thread
+    participant D as Device
+    A->>E: fsync(fd)
+    E->>P: file_write_and_wait_range()
+    P->>D: write data blocks, wait for completion
+    D-->>P: done, data may be in the device cache
+    E->>J: ext4_fc_commit(): commit the inode's transaction
+    J->>D: journal blocks
+    J->>D: commit block with PREFLUSH and FUA
+    D-->>J: cache flushed, commit block on media
+    J-->>E: transaction committed
+    E->>P: file_check_and_advance_wb_err()
+    E-->>A: 0, or -EIO once per struct file

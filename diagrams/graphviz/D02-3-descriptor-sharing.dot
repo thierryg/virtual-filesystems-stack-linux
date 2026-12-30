@@ -1,0 +1,15 @@
+// D02-3: which state is shared after dup(), fork(), a second open(), and a hard link.
+digraph fds {
+  rankdir=LR; nodesep=0.16; ranksep=1.7; bgcolor=white;
+  node [shape=plain, fontname="DejaVu Sans", fontsize=15, fontcolor="#1d2433"];
+  edge [fontname="DejaVu Sans", fontsize=13, color="#4a6fa5", fontcolor="#1d2433", arrowsize=0.8];
+  p [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#4a6fa5"><tr><td bgcolor="#fff4e0"><b>Parent fd table</b></td></tr><tr><td port="a">3: open("a")</td></tr><tr><td port="b">4: dup(3)</td></tr><tr><td port="c">5: open("a") again</td></tr><tr><td port="d">6: open("b"), hard link</td></tr></table>>];
+  c [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#4a6fa5"><tr><td bgcolor="#fff4e0"><b>Child fd table, after fork()</b></td></tr><tr><td port="a">3 and 4</td></tr><tr><td port="c">5</td></tr><tr><td port="d">6</td></tr></table>>];
+  node [shape=box, style="filled,rounded", color="#4a6fa5", fillcolor="#eef3fb", margin="0.18,0.1"];
+  f1 [label="struct file #1\none f_pos, f_ref = 4"]; f2 [label="struct file #2\nown f_pos, f_ref = 2"]; f3 [label="struct file #3\nown f_pos, f_ref = 2"];
+  d1 [label="dentry \"a\"", fillcolor="#f6f2fb"]; d2 [label="dentry \"b\"", fillcolor="#f6f2fb"];
+  i [label="one inode\ni_nlink = 2\none page cache\none i_rwsem", fillcolor="#dff3e4"];
+  p:a -> f1; p:b -> f1; p:c -> f2; p:d -> f3;
+  c:a -> f1 [style=dashed]; c:c -> f2 [style=dashed]; c:d -> f3 [style=dashed];
+  f1 -> d1; f2 -> d1; f3 -> d2; d1 -> i; d2 -> i;
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="DejaVu Sans" font-size="16" fill="#1d2433">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4a6fa5"/></marker></defs>
+<rect x="10" y="8" width="575" height="484" rx="10" fill="none" stroke="#c4cfe0" stroke-width="1.5"/>
+<text x="297" y="38" text-anchor="middle" font-size="19" fill="#1d2433" font-weight="bold">Network file system: NFS, SMB, 9p</text>
+<rect x="615" y="8" width="575" height="484" rx="10" fill="none" stroke="#c4cfe0" stroke-width="1.5"/>
+<text x="902" y="38" text-anchor="middle" font-size="19" fill="#1d2433" font-weight="bold">Network block device: NBD, iSCSI, NVMe-oF</text>
+<text x="157" y="68" text-anchor="middle" font-size="16" fill="#1d2433" font-weight="bold">Client 1</text>
+<rect x="30" y="80" width="255" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="157.5" y="107.5" text-anchor="middle" font-size="16" fill="#1d2433">VFS + page cache</text>
+<rect x="30" y="124" width="255" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="157.5" y="151.5" text-anchor="middle" font-size="16" fill="#1d2433">NFS client: no disk layout</text>
+<path d="M157,168 L157,238" stroke="#4a6fa5" stroke-width="2" fill="none" marker-end="url(#a)" marker-start=""/>
+<text x="437" y="68" text-anchor="middle" font-size="16" fill="#1d2433" font-weight="bold">Client 2</text>
+<rect x="310" y="80" width="255" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="437.5" y="107.5" text-anchor="middle" font-size="16" fill="#1d2433">VFS + page cache</text>
+<rect x="310" y="124" width="255" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="437.5" y="151.5" text-anchor="middle" font-size="16" fill="#1d2433">NFS client: no disk layout</text>
+<path d="M437,168 L437,238" stroke="#4a6fa5" stroke-width="2" fill="none" marker-end="url(#a)" marker-start=""/>
+<text x="295" y="208" text-anchor="middle" font-size="16" fill="#1d2433">files: LOOKUP, OPEN, READ</text>
+<rect x="30" y="240" width="535" height="48" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="297.5" y="269.5" text-anchor="middle" font-size="16" fill="#1d2433" font-weight="bold">Server: NFSD, locks, permissions, delegations</text>
+<rect x="30" y="288" width="535" height="44" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="297.5" y="315.5" text-anchor="middle" font-size="16" fill="#1d2433">one file system (ext4): owns the layout and the journal</text>
+<rect x="30" y="332" width="535" height="40" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="297.5" y="357.5" text-anchor="middle" font-size="16" fill="#1d2433">disk</text>
+<text x="295" y="412" text-anchor="middle" font-size="16" fill="#1d2433">Many clients share files. The server arbitrates.</text>
+<text x="295" y="440" text-anchor="middle" font-size="16" fill="#1d2433">Risk: stale caches between clients.</text>
+<text x="295" y="468" text-anchor="middle" font-size="16" fill="#1d2433">Server crash: clients wait, then recover state.</text>
+<text x="762" y="68" text-anchor="middle" font-size="16" fill="#1d2433" font-weight="bold">Initiator</text>
+<rect x="635" y="80" width="255" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="762.5" y="107.5" text-anchor="middle" font-size="16" fill="#1d2433">VFS + page cache</text>
+<rect x="635" y="124" width="255" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="762.5" y="151.5" text-anchor="middle" font-size="16" fill="#1d2433">ext4: owns layout, journal</text>
+<rect x="635" y="168" width="255" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="762.5" y="193.5" text-anchor="middle" font-size="16" fill="#1d2433">/dev/nbd0: block layer</text>
+<path d="M762,208 L762,276" stroke="#4a6fa5" stroke-width="2" fill="none" marker-end="url(#a)" marker-start=""/>
+<text x="1042" y="68" text-anchor="middle" font-size="16" fill="#1d2433" font-weight="bold">Second initiator</text>
+<rect x="915" y="80" width="255" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1042.5" y="107.5" text-anchor="middle" font-size="16" fill="#1d2433">VFS + page cache</text>
+<rect x="915" y="124" width="255" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1042.5" y="151.5" text-anchor="middle" font-size="16" fill="#1d2433">ext4: owns layout, journal</text>
+<rect x="915" y="168" width="255" height="40" rx="6" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1042.5" y="193.5" text-anchor="middle" font-size="16" fill="#1d2433">/dev/nbd0: block layer</text>
+<path d="M1042,208 L1042,276" stroke="#4a6fa5" stroke-width="2" fill="none" marker-end="url(#a)" marker-start=""/>
+<text x="902" y="247" text-anchor="middle" font-size="16" fill="#1d2433">sectors: READ, WRITE, FLUSH</text>
+<rect x="635" y="278" width="535" height="54" rx="6" fill="#dff3e4" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="902.5" y="310.5" text-anchor="middle" font-size="16" fill="#1d2433" font-weight="bold">Server: blocks only, no idea of files</text>
+<rect x="635" y="332" width="535" height="40" rx="6" fill="#fff4e0" stroke="#4a6fa5" stroke-width="1.6"/>
+<text x="902.5" y="357.5" text-anchor="middle" font-size="16" fill="#1d2433">disk or image file</text>
+<text x="902" y="412" text-anchor="middle" font-size="16" fill="#1d2433">One initiator only, or a cluster file system.</text>
+<text x="902" y="440" text-anchor="middle" font-size="16" fill="#1d2433">Risk: a second mount (dashed) corrupts the disk.</text>
+<text x="902" y="468" text-anchor="middle" font-size="16" fill="#1d2433">Server crash: block I/O errors, ext4 aborts.</text>
+</svg>

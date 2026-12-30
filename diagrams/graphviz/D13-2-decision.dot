@@ -1,0 +1,20 @@
+// D13-2: which layer to tune, from one observation at a time.
+digraph dec {
+  rankdir=TB; nodesep=0.4; ranksep=0.3; bgcolor=white;
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=16, color="#4a6fa5", fontcolor="#1d2433"];
+  edge [fontname="DejaVu Sans", fontsize=15, color="#4a6fa5", fontcolor="#1d2433", arrowsize=0.8];
+  node [fillcolor="#fff4e0"];
+  q1 [label="Does the application wait for I/O?\nstrace -c, PSI io"];
+  q2 [label="Does a device request match each wait?\nblock tracepoints"];
+  q3 [label="Is the time before the driver?\ninsert to issue"];
+  q4 [label="Are requests small, or flushes frequent?\niostat -x, block_rq_issue"];
+  node [fillcolor="#dff3e4"];
+  a1 [label="CPU problem:\nfewer calls, fewer copies, io_uring"];
+  a2 [label="Lock, journal, or dirty throttling:\nfilesystem and vm.dirty_*"];
+  a3 [label="Too much load ahead of you:\nscheduler, depth, cgroup, wbt"];
+  a4 [label="Larger I/O, readahead,\nallocation, group commit"];
+  a5 [label="The device is the limit:\ncache more, do less, or replace it"];
+  { rank=same; q1; a1; } { rank=same; q2; a2; } { rank=same; q3; a3; } { rank=same; q4; a4; }
+  q1 -> a1 [label="no"]; q2 -> a2 [label="no"]; q3 -> a3 [label="yes"]; q4 -> a4 [label="yes"];
+  q1 -> q2 [label="yes"]; q2 -> q3 [label="yes"]; q3 -> q4 [label="no"]; q4 -> a5 [label="no"];
+}

@@ -1,0 +1,21 @@
+// D18-4: port steps and the test that opens the way to the next one.
+digraph steps {
+  rankdir=LR; nodesep=0.28; ranksep=0.42; bgcolor=white;
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=15, color="#4a6fa5", fontcolor="#1d2433", fillcolor="#eef3fb", height=1.25, width=2.15];
+  edge [color="#4a6fa5", penwidth=1.6, arrowsize=0.9];
+  s1 [label="Step 1\nmount, lookup,\nreaddir, read"];
+  s2 [label="Step 2\ncreate, unlink,\nmkdir, rename, link"];
+  s3 [label="Step 3\nwrite, truncate,\nsymlink, mmap"];
+  s4 [label="Step 4\nfsync, statfs,\nremount, options"];
+  s5 [label="Step 5\nlock order\nand lockdep"];
+  node [shape=box, style=filled, fillcolor="#fff4e0", height=1.25, width=2.15];
+  g1 [label="Gate\nread the images that\nthe FUSE version wrote;\ndamaged images fail"];
+  g2 [label="Gate\ntinyfsck.py --strict\nafter each unmount"];
+  g3 [label="Gate\ndifferential test\nagainst tmpfs"];
+  g4 [label="Gate\npower cut, remount,\nFUSE and kernel\nalternate on one image"];
+  g5 [label="Gate\nKASAN, lockdep, and\nkmemleak stay silent"];
+  {rank=same; s1; g1} {rank=same; s2; g2} {rank=same; s3; g3} {rank=same; s4; g4} {rank=same; s5; g5}
+  s1 -> s2 -> s3 -> s4 -> s5;
+  edge [style=dashed, dir=back];
+  s1 -> g1; s2 -> g2; s3 -> g3; s4 -> g4; s5 -> g5;
+}
